@@ -1,0 +1,268 @@
+import type {
+  AuthOk,
+  AuthFail,
+  Blackout,
+  ChatFileSend,
+  ChatHistoryRequest,
+  ChatReactionSend,
+  ChatReadSend,
+  ChatSend,
+  ChatTypingSend,
+  DeviceDeactivated,
+  ForgetDevice,
+  LoadUrl,
+  LoadLyric,
+  MetadataEvent,
+  MobileOffer,
+  Mute,
+  Next,
+  PermissionDenied,
+  PlayerSync,
+  PlayerTick,
+  PresentationSync,
+  Previous,
+  ProgressEvent,
+  QueueAdd,
+  QueueClear,
+  QueueJump,
+  QueueMove,
+  QueueRemove,
+  QueueShuffle,
+  QueueSync,
+  Register,
+  Auth,
+  Seek,
+  SetLoop,
+  SetVolume,
+  SlideGoto,
+  SlideNext,
+  SlidePrev,
+  Stop,
+  SubscribeStream,
+  UnsubscribeStream,
+  Wallpaper,
+  WebrtcAnswer,
+  WebrtcIceCandidate,
+  PlayPause,
+  ChatMessageEvent,
+  ChatHistoryEvent,
+  ChatReactionEvent,
+  ChatTypingEvent,
+  ChatDeletedEvent,
+  ChatReadEvent,
+  ChatErrorEvent,
+  QueueOpOk,
+  QueueOpFail,
+  PresentationOpOk,
+  PresentationOpFail,
+  StreamOffer,
+  StreamIceCandidate,
+  StreamStopped,
+  StreamError,
+  DeviceUpdated,
+  Hello,
+} from './types';
+
+export type ClientEvent =
+  | Register
+  | Auth
+  | ForgetDevice
+  | PlayPause
+  | Stop
+  | Next
+  | Previous
+  | Seek
+  | Mute
+  | SetVolume
+  | SetLoop
+  | LoadUrl
+  | LoadLyric
+  | MetadataEvent
+  | ProgressEvent
+  | QueueAdd
+  | QueueRemove
+  | QueueMove
+  | QueueJump
+  | QueueShuffle
+  | QueueClear
+  | SlideNext
+  | SlidePrev
+  | SlideGoto
+  | Blackout
+  | Wallpaper
+  | ChatSend
+  | ChatFileSend
+  | ChatReactionSend
+  | ChatTypingSend
+  | ChatHistoryRequest
+  | ChatReadSend
+  | SubscribeStream
+  | UnsubscribeStream
+  | WebrtcAnswer
+  | WebrtcIceCandidate
+  | MobileOffer;
+
+export type ServerEvent =
+  | AuthOk
+  | AuthFail
+  | PermissionDenied
+  | DeviceUpdated
+  | DeviceDeactivated
+  | PlayerSync
+  | PlayerTick
+  | QueueSync
+  | PresentationSync
+  | QueueOpOk
+  | QueueOpFail
+  | PresentationOpOk
+  | PresentationOpFail
+  | ChatMessageEvent
+  | ChatHistoryEvent
+  | ChatReactionEvent
+  | ChatTypingEvent
+  | ChatDeletedEvent
+  | ChatReadEvent
+  | ChatErrorEvent
+  | StreamOffer
+  | StreamIceCandidate
+  | StreamStopped
+  | StreamError
+  | Hello;
+
+export interface SocketCloseInfo {
+  code: number;
+  reason: string;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type EventCallback = (payload?: any) => void;
+
+export class LumenSocket {
+  private ws: WebSocket | null = null;
+  private eventHandlers: Map<string, EventCallback[]> = new Map();
+  private storedHost = '';
+  private storedPort = 8080;
+
+  connect(host: string, port: number = 8080): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.storedHost = host;
+      this.storedPort = port;
+
+      // Close and detach any existing connection first
+      if (this.ws) {
+        const old = this.ws;
+        old.onopen = null;
+        old.onerror = null;
+        old.onmessage = null;
+        old.onclose = null;
+        old.close();
+        this.ws = null;
+      }
+
+      let settled = false;
+      const url = `ws://${host}:${port}`;
+      const ws = new WebSocket(url);
+      this.ws = ws;
+
+      ws.onopen = () => {
+        if (settled) return;
+        settled = true;
+        resolve();
+      };
+
+      ws.onerror = () => {
+        if (settled) return;
+        settled = true;
+        reject(new Error('WebSocket connection failed'));
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data) as ServerEvent;
+          const eventName = (data as unknown as { event?: string }).event;
+          if (eventName) {
+            this.dispatch(eventName, data);
+          }
+        } catch (error) {
+          console.error('Failed to parse WebSocket message:', error);
+        }
+      };
+
+      ws.onclose = (event) => {
+        if (this.ws === ws) {
+          this.ws = null;
+        }
+        if (!settled) {
+          settled = true;
+          reject(new Error('WebSocket closed before opening'));
+        }
+        this.dispatch('close', { code: event.code, reason: event.reason } satisfies SocketCloseInfo);
+      };
+    });
+  }
+
+  private dispatch(eventName: string, payload: unknown): void {
+    const handlers = this.eventHandlers.get(eventName);
+    if (handlers) {
+      for (const handler of [...handlers]) {
+        handler(payload);
+      }
+    }
+  }
+
+  send(event: ClientEvent): void {
+    if (this.ws?.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify(event));
+    }
+  }
+
+  on(eventName: string, callback: EventCallback): () => void {
+    if (!this.eventHandlers.has(eventName)) {
+      this.eventHandlers.set(eventName, []);
+    }
+    this.eventHandlers.get(eventName)!.push(callback);
+    return () => {
+      const handlers = this.eventHandlers.get(eventName);
+      if (handlers) {
+        const index = handlers.indexOf(callback);
+        if (index > -1) {
+          handlers.splice(index, 1);
+        }
+      }
+    };
+  }
+
+  disconnect(): void {
+    if (this.ws) {
+      const old = this.ws;
+      old.onopen = null;
+      old.onerror = null;
+      old.onmessage = null;
+      old.onclose = null;
+      old.close();
+      this.ws = null;
+    }
+  }
+
+  get isConnected(): boolean {
+    return this.ws?.readyState === WebSocket.OPEN;
+  }
+
+  get host(): string {
+    if (this.ws?.url) {
+      return this.ws.url.replace(/^ws:\/\/([^:]+):.*/, '$1');
+    }
+    return this.storedHost;
+  }
+
+  get port(): number {
+    if (this.ws?.url) {
+      const match = this.ws.url.match(/^ws:\/\/[^:]+:(\d+)/);
+      return match ? parseInt(match[1], 10) : this.storedPort;
+    }
+    return this.storedPort;
+  }
+}
+
+// Singleton instance
+export const socket = new LumenSocket();
