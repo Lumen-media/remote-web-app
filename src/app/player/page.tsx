@@ -12,6 +12,7 @@ import {
   Repeat,
   SkipBack,
   SkipForward,
+  SquarePlus,
   User,
   Volume2,
   VolumeX,
@@ -42,6 +43,7 @@ function PlayerPage() {
   const { isConnected, send } = useLumenSocket();
   const canPlayer = usePermission('player');
   const canStream = usePermission('streaming');
+  const canPresentation = usePermission('presentation');
   const {
     currentMedia,
     position,
@@ -136,6 +138,14 @@ function PlayerPage() {
     setStreamOn(true);
   };
 
+  const handleToggleScreen = () => {
+    if (!canPresentation) {
+      toast.error('Sem permissão para controlar a tela de apresentação');
+      return;
+    }
+    send({ event: 'toggle_screen' });
+  };
+
   const stateLabel =
     state === 'playing'
       ? 'Em reprodução'
@@ -172,6 +182,18 @@ function PlayerPage() {
               className="ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90"
             >
               <User className="size-[18px]" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Alternar tela cheia"
+              title="Alternar tela cheia"
+              onClick={handleToggleScreen}
+              disabled={!canPresentation}
+              className="h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface hover:bg-lumen-surface-container-highest hover:text-lumen-primary disabled:opacity-40"
+            >
+              <SquarePlus className="size-[18px]" />
             </Button>
           </>
         }

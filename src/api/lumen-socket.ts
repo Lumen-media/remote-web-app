@@ -60,6 +60,7 @@ import type {
   SyncRequest,
   UnsubscribeStream,
   Wallpaper,
+  ToggleScreen,
   WebrtcAnswer,
   WebrtcIceCandidate,
 } from './types';
@@ -102,7 +103,8 @@ export type ClientEvent =
   | WebrtcAnswer
   | WebrtcIceCandidate
   | MobileOffer
-  | SyncRequest;
+  | SyncRequest
+  | ToggleScreen;
 
 export type ServerEvent =
   | AuthOk

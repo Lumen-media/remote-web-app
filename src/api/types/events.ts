@@ -349,6 +349,10 @@ export interface Wallpaper {
   request_id?: number;
 }
 
+export interface ToggleScreen {
+  event: 'toggle_screen';
+}
+
 export interface ChatSend {
   event: 'chat_send';
   text: string;

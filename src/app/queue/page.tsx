@@ -17,6 +17,9 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { DndContext } from '@dnd-kit/core';
+import { SortableContext, useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { MiniPlayer } from '@/components/layout/MiniPlayer';
@@ -41,6 +44,104 @@ export const Route = createRoute({
 function isVideoKind(kind: string): boolean {
   const normalized = kind.toLowerCase();
   return normalized.includes('video') || normalized.includes('mp4');
+}
+
+function QueueItemSortable({
+  item,
+  index,
+  onPlay,
+  onRemove,
+}: {
+  item: QueueItem;
+  index: number;
+  onPlay?: () => void;
+  onRemove?: () => void;
+}) {
+  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({
+    id: item.id,
+  });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...attributes}
+      className="flex items-center gap-2 rounded-xl border-lumen-outline-variant/20 bg-lumen-surface-container/60 p-2 text-lumen-on-surface shadow-none transition-colors hover:bg-lumen-surface-container-high"
+    >
+      <span
+        {...listeners}
+        aria-label="Arrastar para reordenar"
+        title="Arraste para reordenar"
+        className="flex shrink-0 cursor-grab touch-none items-center justify-center rounded p-0.5 text-lumen-outline select-none active:cursor-grabbing"
+      >
+        <GripVertical className="size-4" />
+      </span>
+      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-lumen-surface-container-lowest text-lumen-primary-fixed">
+        {item.kind === 'trigger' ? (
+          <ListPlus className="size-5" />
+        ) : isVideoKind(item.type || item.kind) ? (
+          <Film className="size-5" />
+        ) : (
+          <Music className="size-5" />
+        )}
+        {item.media.duration > 0 && (
+          <span className="absolute bottom-0.5 right-0.5 rounded bg-lumen-surface-container-lowest/90 px-1 font-display text-[9px] font-bold text-lumen-on-surface">
+            {formatTime(item.media.duration)}
+          </span>
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-center gap-1.5">
+          <span className="rounded bg-lumen-secondary-container px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-secondary-fixed">
+            {item.kind === 'trigger'
+              ? item.showLabel || 'Gatilho'
+              : item.type || item.kind || 'mídia'}
+          </span>
+          {item.isPlayed && (
+            <span className="font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-outline">
+              Tocada
+            </span>
+          )}
+        </div>
+        <h4 className="mt-0.5 truncate text-[14px] font-semibold leading-[20px] text-lumen-on-surface">
+          {item.media.title ||
+            item.showLabel ||
+            `Item ${String(index + 2).padStart(2, '0')}`}
+        </h4>
+        <p className="truncate text-[12px] leading-4 text-lumen-on-surface-variant">
+          {item.media.artist ||
+            (item.kind === 'trigger' ? 'Gatilho' : `ID ${item.media.id}`)}
+        </p>
+      </div>
+      <Button
+        type="button"
+        variant="ghost"
+        disabled={!onPlay}
+        onClick={onPlay}
+        className="h-9 shrink-0 gap-1 rounded-lg bg-lumen-surface-container-high px-3 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lumen-primary-fixed-dim hover:bg-lumen-primary-container hover:text-lumen-on-primary disabled:opacity-40"
+      >
+        <Play className="size-4" />
+        Tocar
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        disabled={!onRemove}
+        title="Remover da fila"
+        aria-label="Remover da fila"
+        onClick={onRemove}
+        className="h-8 w-8 shrink-0 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-error-container hover:text-lumen-error disabled:opacity-40"
+      >
+        <Trash2 className="size-4" />
+      </Button>
+    </div>
+  );
 }
 
 function QueuePage() {
@@ -75,7 +176,24 @@ function QueuePage() {
 
   const handleShuffle = () => {
     if (!requirePlayer()) return;
-    send({ event: 'queue_shuffle' });
+    const items = useQueueStore.getState().items;
+    if (items.length < 2) {
+      toast('Nada para embaralhar');
+      return;
+    }
+
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    useQueueStore.getState().setItems(shuffled);
+
+    shuffled.forEach((item, index) => {
+      send({ event: 'queue_move', id: idForEvent(item.id), position: index });
+    });
+
     toast('Fila embaralhada');
   };
 
@@ -105,6 +223,13 @@ function QueuePage() {
   const handleSkip = () => {
     if (!requirePlayer()) return;
     send({ event: 'next' });
+  };
+
+  const handleReorder = (id: string, position: number) => {
+    if (!requirePlayer()) return;
+    send({ event: 'queue_move', id: idForEvent(id), position });
+    // Atualiza otimisticamente no store local
+    useQueueStore.getState().move(id, position);
   };
 
   const handleQueueAdd = () => {
@@ -218,9 +343,9 @@ function QueuePage() {
               variant="ghost"
               onClick={() => setTab('library')}
               className={`h-auto flex-1 gap-2 rounded-lg py-2 text-[16px] font-semibold hover:bg-transparent ${
-                tab === 'library'
-                  ? 'bg-lumen-surface-container-high text-lumen-primary shadow-sm'
-                  : 'text-lumen-on-surface-variant hover:text-lumen-on-surface'
+                tab === 'queue'
+                  ? 'text-lumen-on-surface-variant hover:text-lumen-on-surface'
+                  : 'bg-lumen-surface-container-high text-lumen-primary shadow-sm'
               }`}
             >
               <AudioLines className="size-[18px]" />
@@ -360,73 +485,32 @@ function QueuePage() {
                   </Card>
                 )}
 
-                {items.map((item, index) => (
-                  <Card
-                    key={item.id}
-                    className="flex items-center gap-2 rounded-xl border-lumen-outline-variant/20 bg-lumen-surface-container/60 p-2 text-lumen-on-surface shadow-none transition-colors hover:bg-lumen-surface-container-high"
+                {items.length > 0 && (
+                  <DndContext
+                    onDragEnd={(event) => {
+                      const { active, over } = event;
+                      if (over && active.id !== over.id) {
+                        const activeIndex = items.findIndex((item) => item.id === active.id);
+                        const overIndex = items.findIndex((item) => item.id === over.id);
+                        if (activeIndex !== -1 && overIndex !== -1) {
+                          handleReorder(String(active.id), overIndex);
+                        }
+                      }
+                    }}
                   >
-                    <span className="flex shrink-0 items-center justify-center text-lumen-outline">
-                      <GripVertical className="size-4" />
-                    </span>
-                    <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-lumen-surface-container-lowest text-lumen-primary-fixed">
-                      {item.kind === 'trigger' ? (
-                        <ListPlus className="size-5" />
-                      ) : isVideoKind(item.type || item.kind) ? (
-                        <Film className="size-5" />
-                      ) : (
-                        <Music className="size-5" />
-                      )}
-                      {item.media.duration > 0 && (
-                        <span className="absolute bottom-0.5 right-0.5 rounded bg-lumen-surface-container-lowest/90 px-1 font-display text-[9px] font-bold text-lumen-on-surface">
-                          {formatTime(item.media.duration)}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <div className="flex items-center gap-1.5">
-                        <span className="rounded bg-lumen-secondary-container px-1.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-secondary-fixed">
-                          {item.kind === 'trigger'
-                            ? item.showLabel || 'Gatilho'
-                            : item.type || item.kind || 'mídia'}
-                        </span>
-                        {item.isPlayed && (
-                          <span className="font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-outline">
-                            Tocada
-                          </span>
-                        )}
-                      </div>
-                      <h4 className="mt-0.5 truncate text-[14px] font-semibold leading-[20px] text-lumen-on-surface">
-                        {item.media.title ||
-                          item.showLabel ||
-                          `Item ${String(index + 2).padStart(2, '0')}`}
-                      </h4>
-                      <p className="truncate text-[12px] leading-4 text-lumen-on-surface-variant">
-                        {item.media.artist ||
-                          (item.kind === 'trigger' ? 'Gatilho' : `ID ${item.media.id}`)}
-                      </p>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      onClick={() => handleJump(item)}
-                      className="h-9 shrink-0 gap-1 rounded-lg bg-lumen-surface-container-high px-3 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lumen-primary-fixed-dim hover:bg-lumen-primary-container hover:text-lumen-on-primary"
-                    >
-                      <Play className="size-4" />
-                      Tocar
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      title="Remover da fila"
-                      aria-label="Remover da fila"
-                      onClick={() => handleRemove(item)}
-                      className="h-8 w-8 shrink-0 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-error-container hover:text-lumen-error"
-                    >
-                      <Trash2 className="size-4" />
-                    </Button>
-                  </Card>
-                ))}
+                    <SortableContext items={items.map((item) => item.id)}>
+                      {items.map((item, index) => (
+                        <QueueItemSortable
+                          key={item.id}
+                          item={item}
+                          index={index}
+                          onPlay={() => handleJump(item)}
+                          onRemove={() => handleRemove(item)}
+                        />
+                      ))}
+                    </SortableContext>
+                  </DndContext>
+                )}
               </div>
 
               {/* Quick Actions */}
@@ -512,3 +596,5 @@ function QueuePage() {
     </div>
   );
 }
+
+export default QueuePage;
