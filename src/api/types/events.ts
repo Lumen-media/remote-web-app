@@ -212,6 +212,7 @@ export interface AuthOk {
   desktop_name: string;
   access_token?: string;
   permissions: Permissions;
+  is_auto_advance?: boolean;
 }
 
 export interface AuthFail {

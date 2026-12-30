@@ -149,9 +149,8 @@ function QueuePage() {
   const { isConnected, send } = useLumenSocket();
   const canPlayer = usePermission('player');
   const { items, remove, clear } = useQueueStore();
-  const { currentMedia, position, duration, state } = usePlayerStore();
+  const { currentMedia, position, duration, state, isAutoAdvance } = usePlayerStore();
   const [tab, setTab] = useState<'queue' | 'library'>('queue');
-  const [autoAdvance, setAutoAdvance] = useState(true);
   const [mediaInput, setMediaInput] = useState('');
 
   const progress = duration > 0 ? Math.min(100, (position / duration) * 100) : 0;
@@ -168,8 +167,8 @@ function QueuePage() {
 
   const toggleAutoAdvance = () => {
     if (!requirePlayer()) return;
-    const nextValue = !autoAdvance;
-    setAutoAdvance(nextValue);
+    const nextValue = !isAutoAdvance;
+    usePlayerStore.getState().setAutoAdvance(nextValue);
     send({ event: 'set_auto_advance', value: nextValue ? 1 : 0 });
     toast(nextValue ? 'Auto-avanço ativado' : 'Auto-avanço desligado');
   };
@@ -284,7 +283,7 @@ function QueuePage() {
               title="Reprodução contínua"
               onChange={toggleAutoAdvance}
               className={`h-9 w-9 rounded-lg bg-lumen-surface-container-high hover:bg-lumen-surface-container-highest ${
-                autoAdvance ? 'text-lumen-primary' : 'text-lumen-on-surface-variant hover:text-lumen-primary'
+                isAutoAdvance ? 'text-lumen-primary' : 'text-lumen-on-surface-variant hover:text-lumen-primary'
               }`}
             >
               <ListPlus className="size-[18px]" />
@@ -377,14 +376,14 @@ function QueuePage() {
                   variant="ghost"
                   onClick={toggleAutoAdvance}
                   className={`h-8 gap-1.5 rounded-lg px-2.5 ${
-                    autoAdvance
+                    isAutoAdvance
                       ? 'bg-lumen-primary-container text-lumen-on-primary-fixed hover:bg-lumen-primary-fixed-dim'
                       : 'bg-lumen-surface-container-low text-lumen-secondary hover:bg-lumen-surface-container'
                   }`}
                 >
                   <RotateCcw className="size-4 text-lumen-primary-fixed-dim" />
                   <span className="font-display text-[11px] font-semibold uppercase tracking-[0.1em]">
-                    Autoplay: {autoAdvance ? 'Ligado' : 'Desligado'}
+                    Auto-avanço: {isAutoAdvance ? 'Ligado' : 'Desligado'}
                   </span>
                 </Button>
               </div>

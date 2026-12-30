@@ -24,6 +24,7 @@ export interface PlayerState {
   volume: number;
   isMuted: boolean;
   isLoop: boolean;
+  isAutoAdvance: boolean;
 
   // Actions
   applySync: (payload: any) => void;
@@ -37,6 +38,7 @@ export interface PlayerState {
   setVolume: (volume: number) => void;
   toggleMute: () => void;
   setLoop: (loop: boolean) => void;
+  setAutoAdvance: (enabled: boolean) => void;
 }
 
 const clamp = (value: number, min: number, max: number): number =>
@@ -51,6 +53,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
   volume: 80,
   isMuted: false,
   isLoop: false,
+  isAutoAdvance: false,
 
   applySync: (payload) => {
     const playback = payload.playback;
@@ -167,5 +170,9 @@ export const usePlayerStore = create<PlayerState>((set) => ({
 
   setLoop: (loop) => {
     set({ isLoop: loop });
+  },
+
+  setAutoAdvance: (enabled) => {
+    set({ isAutoAdvance: enabled });
   },
 }));

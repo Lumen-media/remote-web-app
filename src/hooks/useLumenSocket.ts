@@ -110,6 +110,10 @@ export function useLumenSocketBridge() {
           socket.send({ event: 'chat_history', limit: 100 });
         }
 
+        if (typeof payload.is_auto_advance === 'boolean') {
+          usePlayerStore.getState().setAutoAdvance(payload.is_auto_advance);
+        }
+
         // sync_request removido: o desktop faz catch-up automático após auth_ok
         // (player_sync + player_tick se tocando + queue_sync, gated por permissão `player`).
       })
