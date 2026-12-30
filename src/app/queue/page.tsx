@@ -149,9 +149,9 @@ function QueuePage() {
   const { isConnected, send } = useLumenSocket();
   const canPlayer = usePermission('player');
   const { items, remove, clear } = useQueueStore();
-  const { currentMedia, position, duration, state, isLoop } = usePlayerStore();
+  const { currentMedia, position, duration, state } = usePlayerStore();
   const [tab, setTab] = useState<'queue' | 'library'>('queue');
-  const [autoplay, setAutoplay] = useState(isLoop);
+  const [autoAdvance, setAutoAdvance] = useState(true);
   const [mediaInput, setMediaInput] = useState('');
 
   const progress = duration > 0 ? Math.min(100, (position / duration) * 100) : 0;
@@ -166,12 +166,12 @@ function QueuePage() {
 
   const idForEvent = (id: string): number | string => (/^\d+$/.test(id) ? Number(id) : id);
 
-  const toggleAutoplay = () => {
+  const toggleAutoAdvance = () => {
     if (!requirePlayer()) return;
-    const nextValue = !autoplay;
-    setAutoplay(nextValue);
-    send({ event: 'set_loop', value: nextValue ? 1 : 0 });
-    toast(nextValue ? 'Autoplay ativado' : 'Autoplay desligado');
+    const nextValue = !autoAdvance;
+    setAutoAdvance(nextValue);
+    send({ event: 'set_auto_advance', value: nextValue ? 1 : 0 });
+    toast(nextValue ? 'Auto-avanço ativado' : 'Auto-avanço desligado');
   };
 
   const handleShuffle = () => {
@@ -282,9 +282,9 @@ function QueuePage() {
               size="icon"
               aria-label="Reprodução contínua"
               title="Reprodução contínua"
-              onClick={toggleAutoplay}
+              onChange={toggleAutoAdvance}
               className={`h-9 w-9 rounded-lg bg-lumen-surface-container-high hover:bg-lumen-surface-container-highest ${
-                autoplay ? 'text-lumen-primary' : 'text-lumen-on-surface-variant hover:text-lumen-primary'
+                autoAdvance ? 'text-lumen-primary' : 'text-lumen-on-surface-variant hover:text-lumen-primary'
               }`}
             >
               <ListPlus className="size-[18px]" />
@@ -375,16 +375,16 @@ function QueuePage() {
                 <Button
                   type="button"
                   variant="ghost"
-                  onClick={toggleAutoplay}
+                  onClick={toggleAutoAdvance}
                   className={`h-8 gap-1.5 rounded-lg px-2.5 ${
-                    autoplay
+                    autoAdvance
                       ? 'bg-lumen-primary-container text-lumen-on-primary-fixed hover:bg-lumen-primary-fixed-dim'
                       : 'bg-lumen-surface-container-low text-lumen-secondary hover:bg-lumen-surface-container'
                   }`}
                 >
                   <RotateCcw className="size-4 text-lumen-primary-fixed-dim" />
                   <span className="font-display text-[11px] font-semibold uppercase tracking-[0.1em]">
-                    Autoplay: {autoplay ? 'Ligado' : 'Desligado'}
+                    Autoplay: {autoAdvance ? 'Ligado' : 'Desligado'}
                   </span>
                 </Button>
               </div>

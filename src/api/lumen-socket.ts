@@ -47,6 +47,7 @@ import type {
   Register,
   Seek,
   SetLoop,
+  SetAutoAdvance,
   SetVolume,
   SlideGoto,
   SlideNext,
@@ -77,6 +78,7 @@ export type ClientEvent =
   | Mute
   | SetVolume
   | SetLoop
+  | SetAutoAdvance
   | LoadUrl
   | LoadLyric
   | MetadataEvent

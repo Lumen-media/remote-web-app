@@ -260,6 +260,11 @@ export interface SetLoop {
   value: 0 | 1;
 }
 
+export interface SetAutoAdvance {
+  event: 'set_auto_advance';
+  value: 0 | 1;
+}
+
 export interface LoadUrl {
   event: 'load_url';
   url: string;
