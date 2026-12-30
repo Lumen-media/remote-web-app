@@ -438,11 +438,9 @@ export interface ForgetDevice {
 }
 
 /**
- * Proposed "resync" event that is NOT implemented by Lumen Desktop: it is
- * silently ignored and never answered, so it must not be sent by the PWA.
- * Kept here only for protocol documentation.
- *
- * @deprecated Do not send; Lumen Desktop does not implement `sync_request`.
+ * Solicita snapshot completo (player_sync + queue_sync) ao desktop.
+ * Suporte no desktop em implementação — enquanto não suportado, o evento é
+ * ignorado silenciosamente pelo servidor.
  */
 export interface SyncRequest {
   event: 'sync_request';

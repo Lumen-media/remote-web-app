@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { socket, type ClientEvent, type SocketCloseInfo } from '@/api/lumen-socket';
+import { type ClientEvent, type SocketCloseInfo, socket } from '@/api/lumen-socket';
 import type {
   AuthFail,
   AuthOk,
@@ -91,9 +91,7 @@ export function useLumenSocketBridge() {
 
         if (deviceId && host && port) {
           const deviceKey = `${host}:${port}`;
-          const existing = useDeviceStore
-            .getState()
-            .pairedDevices.find((d) => d.key === deviceKey);
+          const existing = useDeviceStore.getState().pairedDevices.find((d) => d.key === deviceKey);
 
           useDeviceStore.getState().addPairedDevice({
             key: deviceKey,
@@ -113,6 +111,10 @@ export function useLumenSocketBridge() {
 
         if (payload.permissions?.chat) {
           socket.send({ event: 'chat_history', limit: 100 });
+        }
+
+        if (payload.permissions?.player) {
+          socket.send({ event: 'sync_request' });
         }
       })
     );
@@ -267,8 +269,7 @@ export function useLumenSocketBridge() {
 
     unregister.push(
       socket.on('chat_error', (payload: ChatErrorEvent) => {
-        const message =
-          CHAT_ERROR_MESSAGES[payload.reason] || `Erro no chat: ${payload.reason}`;
+        const message = CHAT_ERROR_MESSAGES[payload.reason] || `Erro no chat: ${payload.reason}`;
         useChatStore.getState().setError(message);
         toast.error(message);
       })

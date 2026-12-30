@@ -213,11 +213,18 @@ O PWA detecta o formato `IP:PORTA/TOKEN` no paste e preenche os dois campos.
 
 ## Pós-Autenticação
 
-Após receber `auth_ok`, o PWA **não deve enviar** `sync_request`. O estado inicial é recebido via pushes change-driven:
+Após receber `auth_ok`, o PWA envia eventos de sincronização baseados nas permissões:
+
+- `chat_history` (até 100 mensagens) — quando tem permissão `chat`
+- `sync_request` — quando tem permissão `player` (solicita `player_sync` e `queue_sync` imediatamente)
+
+O estado inicial é recebido via pushes change-driven:
 
 - `player_sync` — mídia atual, posição, estado (primeiro snapshot após auth_ok e conforme mudanças)
 - `queue_sync` — fila de reprodução (debounce ~300ms)
 - `presentation_sync` — slide atual, blackout, wallpaper
+
+**Nota:** O `sync_request` é inofensivo enviado a desktops que não implementam o evento (ele é ignorado silenciosamente). Quando suportado, o servidor responde com snapshots imediatos.
 
 **Não há mecanismo de catch-up:** reconexão = cold start. UI deve mostrar "aguardando estado" até o primeiro snapshot chegar.
 

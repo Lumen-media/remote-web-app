@@ -11,7 +11,7 @@ Fontes: documentação oficial do Lumen Desktop (`docs/websocket-access-api.md`,
   - **Interno** (loopback/localhost): sem auth, escopo restrito (áudio, signaling WebRTC, chat — sem queue/apresentação/register/auth/forget_device).
   - **Externo**: auth obrigatória, acesso total. O PWA **sempre usa o canal externo**.
 - **Não há heartbeat de aplicação nem mecanismo de snapshot on-demand:** os pushes são **change-driven**. Reconexão = cold start (sem catch-up); cliente parado não recebe nada até a próxima mudança no desktop. **Recomendação:** UI "aguardando estado" até o primeiro snapshot; reconciliar por `id` (não índice).
-- **`sync_request` NÃO é implementado** pelo desktop (o mobile companion envia, mas o desktop ignora). O PWA não deve depender dele — é inofensivo enviar, mas não gera resposta.
+- **`sync_request`**: solicita snapshot completo (`player_sync` + `queue_sync`) ao desktop. Suporte em implementação no Lumen Desktop — enquanto não implementado, o evento é ignorado silenciosamente pelo servidor (não gera resposta). Quando implementado, o servidor responde com `player_sync` e `queue_sync` apenas para a conexão solicitante, exigindo permissão `player`.
 - **Envelope único JSON:** `{"event": "<nome>", ...payload}` como text frame. Eventos de queue/apresentação aceitam `request_id` opcional (qualquer tipo JSON) ecoado verbatim nos acks (`null` se omitido).
 
 ---
@@ -164,13 +164,13 @@ Fontes: documentação oficial do Lumen Desktop (`docs/websocket-access-api.md`,
 | `slide_next`, `slide_prev`, `slide_goto`, `blackout`, `wallpaper` | `presentation` |
 | `chat_send`, `chat_file_send`, `chat_history`, `chat_reaction`, `chat_typing`, `chat_read` | `chat` |
 
-Eventos sem permissão exigida: `register`, `auth`, `forget_device` (pré-auth/pós-auth de device), `sync_request` (ignorado pelo desktop). ⚠️ `chat_typing` e `chat_read` **exigem** `chat` (a permissão `chat` cobre todos os `chat_*`).
+Eventos sem permissão exigida: `register`, `auth`, `forget_device` (pré-auth/pós-auth de device), `sync_request` (suportado quando desktop implementar; atualmente ignorado silenciosamente). ⚠️ `chat_typing` e `chat_read` **exigem** `chat` (a permissão `chat` cobre todos os `chat_*`).
 
 ---
 
 ## Caveats Conhecidos
 
-- ⚠️ `sync_request` proposto, não implementado — PWA não deve depender; esperar pushes change-driven.
+- `sync_request` suportado em Lumen Desktop (envia `player_sync` e `queue_sync` ao solicitante, requer permissão `player`); antes da implementação, o evento era ignorado silenciosamente.
 - ⚠️ Bases de tempo inconsistentes: `player_sync.playback.sent_at` em **segundos** vs `player_tick.sent_at_ms` em **ms**.
 - ⚠️ Token de pareamento expira em ~15 min (docs oficiais; o doc antigo dizia 14 min — usar 15 min).
 - `bible`/`media` reservadas; `manual_pause` reservado.
@@ -182,6 +182,6 @@ Eventos sem permissão exigida: `register`, `auth`, `forget_device` (pré-auth/p
 
 ## Divergências conhecidas entre esta doc e a implementação atual em src/
 
-- `useLumenSocket` envia `sync_request` após `auth_ok` — desktop ignora (inofensivo, mas não gera sync inicial).
+- `useLumenSocket` envia `sync_request` após `auth_ok` quando tem permissão `player` (e `chat_history` quando tem permissão `chat`).
 - Tipos em `src/api/types/events.ts` podem refletir payloads antigos (ex.: `seek {position}`, volume 0–1, permissões `queue`/`settings`) — precisarão de ajuste em tarefa de código futura (fora do escopo desta doc).
 - `player_sync.playback.sent_at` (segundos) vs `player_tick.sent_at_ms` (ms) — cuidado ao calcular drift/latência.

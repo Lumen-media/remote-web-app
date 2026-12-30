@@ -1,17 +1,27 @@
 import type {
-  AuthOk,
+  Auth,
   AuthFail,
+  AuthOk,
   Blackout,
+  ChatDeletedEvent,
+  ChatErrorEvent,
   ChatFileSend,
+  ChatHistoryEvent,
   ChatHistoryRequest,
+  ChatMessageEvent,
+  ChatReactionEvent,
   ChatReactionSend,
+  ChatReadEvent,
   ChatReadSend,
   ChatSend,
+  ChatTypingEvent,
   ChatTypingSend,
   DeviceDeactivated,
+  DeviceUpdated,
   ForgetDevice,
-  LoadUrl,
+  Hello,
   LoadLyric,
+  LoadUrl,
   MetadataEvent,
   MobileOffer,
   Mute,
@@ -19,6 +29,9 @@ import type {
   PermissionDenied,
   PlayerSync,
   PlayerTick,
+  PlayPause,
+  PresentationOpFail,
+  PresentationOpOk,
   PresentationSync,
   Previous,
   ProgressEvent,
@@ -26,11 +39,12 @@ import type {
   QueueClear,
   QueueJump,
   QueueMove,
+  QueueOpFail,
+  QueueOpOk,
   QueueRemove,
   QueueShuffle,
   QueueSync,
   Register,
-  Auth,
   Seek,
   SetLoop,
   SetVolume,
@@ -38,29 +52,16 @@ import type {
   SlideNext,
   SlidePrev,
   Stop,
+  StreamError,
+  StreamIceCandidate,
+  StreamOffer,
+  StreamStopped,
   SubscribeStream,
+  SyncRequest,
   UnsubscribeStream,
   Wallpaper,
   WebrtcAnswer,
   WebrtcIceCandidate,
-  PlayPause,
-  ChatMessageEvent,
-  ChatHistoryEvent,
-  ChatReactionEvent,
-  ChatTypingEvent,
-  ChatDeletedEvent,
-  ChatReadEvent,
-  ChatErrorEvent,
-  QueueOpOk,
-  QueueOpFail,
-  PresentationOpOk,
-  PresentationOpFail,
-  StreamOffer,
-  StreamIceCandidate,
-  StreamStopped,
-  StreamError,
-  DeviceUpdated,
-  Hello,
 } from './types';
 
 export type ClientEvent =
@@ -100,7 +101,8 @@ export type ClientEvent =
   | UnsubscribeStream
   | WebrtcAnswer
   | WebrtcIceCandidate
-  | MobileOffer;
+  | MobileOffer
+  | SyncRequest;
 
 export type ServerEvent =
   | AuthOk
@@ -196,7 +198,10 @@ export class LumenSocket {
           settled = true;
           reject(new Error('WebSocket closed before opening'));
         }
-        this.dispatch('close', { code: event.code, reason: event.reason } satisfies SocketCloseInfo);
+        this.dispatch('close', {
+          code: event.code,
+          reason: event.reason,
+        } satisfies SocketCloseInfo);
       };
     });
   }
