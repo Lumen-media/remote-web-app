@@ -10,8 +10,8 @@ Fontes: documentação oficial do Lumen Desktop (`docs/websocket-access-api.md`,
 - **Dois tipos de canal:**
   - **Interno** (loopback/localhost): sem auth, escopo restrito (áudio, signaling WebRTC, chat — sem queue/apresentação/register/auth/forget_device).
   - **Externo**: auth obrigatória, acesso total. O PWA **sempre usa o canal externo**.
-- **Não há heartbeat de aplicação nem mecanismo de snapshot on-demand:** os pushes são **change-driven**. Reconexão = cold start (sem catch-up); cliente parado não recebe nada até a próxima mudança no desktop. **Recomendação:** UI "aguardando estado" até o primeiro snapshot; reconciliar por `id` (não índice).
-- **`sync_request`**: solicita snapshot completo (`player_sync` + `queue_sync`) ao desktop. Suporte em implementação no Lumen Desktop — enquanto não implementado, o evento é ignorado silenciosamente pelo servidor (não gera resposta). Quando implementado, o servidor responde com `player_sync` e `queue_sync` apenas para a conexão solicitante, exigindo permissão `player`.
+- **Catch-up automático pós-`auth_ok`:** o desktop (a21daff+) envia `player_sync` (+ `player_tick` se tocando) e `queue_sync` automaticamente a todos os clientes externos conectados, filtrado por permissão `player`. `presentation_sync` **NÃO** é incluído no catch-up (só muda por mudança de estado). O cliente não precisa solicitar snapshot.
+- **`sync_request` (legado):** não é tratado como comando separado pelo desktop atual (ignorado silenciosamente). Mantido por compatibilidade/documentação. A integração cliente usa `handleSyncEvents` para os 4 eventos (`player_sync`, `queue_sync`, `player_tick`, `permission_denied`).
 - **Envelope único JSON:** `{"event": "<nome>", ...payload}` como text frame. Eventos de queue/apresentação aceitam `request_id` opcional (qualquer tipo JSON) ecoado verbatim nos acks (`null` se omitido).
 
 ---

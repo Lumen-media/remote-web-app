@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { type ClientEvent, type SocketCloseInfo, socket } from '@/api/lumen-socket';
+import { handleSyncEvents } from '@/api/handle-sync-events';
 import type {
   AuthFail,
   AuthOk,
@@ -12,13 +13,9 @@ import type {
   ChatTypingEvent,
   DeviceDeactivated,
   DeviceUpdated,
-  PermissionDenied,
-  PlayerSync,
-  PlayerTick,
   PresentationOpFail,
   PresentationSync,
   QueueOpFail,
-  QueueSync,
 } from '@/api/types';
 import { getDeviceName } from '@/lib/device-name';
 import { useChatStore } from '@/stores/useChatStore';
@@ -113,9 +110,8 @@ export function useLumenSocketBridge() {
           socket.send({ event: 'chat_history', limit: 100 });
         }
 
-        if (payload.permissions?.player) {
-          socket.send({ event: 'sync_request' });
-        }
+        // sync_request removido: o desktop faz catch-up automático após auth_ok
+        // (player_sync + player_tick se tocando + queue_sync, gated por permissão `player`).
       })
     );
 
@@ -173,26 +169,12 @@ export function useLumenSocketBridge() {
       })
     );
 
-    unregister.push(
-      socket.on('permission_denied', (payload: PermissionDenied) => {
-        toast.error(`Permissão negada: ${payload.feature}`);
-      })
-    );
-
-    unregister.push(
-      socket.on('player_sync', (payload: PlayerSync) => {
+    const syncCleanup = handleSyncEvents(
+      socket,
+      (payload) => {
         usePlayerStore.getState().applySync(payload);
-      })
-    );
-
-    unregister.push(
-      socket.on('player_tick', (payload: PlayerTick) => {
-        usePlayerStore.getState().applyTick(payload);
-      })
-    );
-
-    unregister.push(
-      socket.on('queue_sync', (payload: QueueSync) => {
+      },
+      (payload) => {
         const items = payload.items.map((item) => ({
           id: String(item.id),
           media: {
@@ -209,8 +191,15 @@ export function useLumenSocketBridge() {
           isPlayed: item.is_played,
         }));
         useQueueStore.getState().setItems(items, payload.current_index ?? null);
-      })
+      },
+      (payload) => {
+        usePlayerStore.getState().applyTick(payload);
+      },
+      (payload) => {
+        toast.error(`Permissão negada: ${payload.feature}`);
+      }
     );
+    unregister.push(syncCleanup);
 
     unregister.push(
       socket.on('presentation_sync', (payload: PresentationSync) => {

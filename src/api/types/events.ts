@@ -438,9 +438,13 @@ export interface ForgetDevice {
 }
 
 /**
- * Solicita snapshot completo (player_sync + queue_sync) ao desktop.
- * Suporte no desktop em implementação — enquanto não suportado, o evento é
- * ignorado silenciosamente pelo servidor.
+ * LEGADO — ignorado pelo desktop atual.
+ *
+ * O desktop agora faz catch-up automático após `auth_ok` (envia `player_sync`
+ * + `player_tick` se tocando + `queue_sync`, filtrado por permissão `player`),
+ * então o cliente não precisa mais solicitar snapshot via `sync_request`.
+ *
+ * Mantido por compatibilidade/documentação. Não deve ser enviado.
  */
 export interface SyncRequest {
   event: 'sync_request';

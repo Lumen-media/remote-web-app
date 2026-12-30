@@ -216,17 +216,18 @@ O PWA detecta o formato `IP:PORTA/TOKEN` no paste e preenche os dois campos.
 Após receber `auth_ok`, o PWA envia eventos de sincronização baseados nas permissões:
 
 - `chat_history` (até 100 mensagens) — quando tem permissão `chat`
-- `sync_request` — quando tem permissão `player` (solicita `player_sync` e `queue_sync` imediatamente)
 
-O estado inicial é recebido via pushes change-driven:
+O desktop (a21daff+) faz **catch-up push automático** após `auth_ok` bem-sucedido, enviando para todos os clientes externos conectados, filtrado por permissão `player`:
 
-- `player_sync` — mídia atual, posição, estado (primeiro snapshot após auth_ok e conforme mudanças)
-- `queue_sync` — fila de reprodução (debounce ~300ms)
-- `presentation_sync` — slide atual, blackout, wallpaper
+- `player_sync` — mídia atual, posição, estado (snapshot completo)
+- `player_tick` — re-anchor de posição (somente se tocando)
+- `queue_sync` — fila de reprodução (snapshot completo)
 
-**Nota:** O `sync_request` é inofensivo enviado a desktops que não implementam o evento (ele é ignorado silenciosamente). Quando suportado, o servidor responde com snapshots imediatos.
+`presentation_sync` **NÃO** é incluído no catch-up — só muda por mudança de estado da apresentação.
 
-**Não há mecanismo de catch-up:** reconexão = cold start. UI deve mostrar "aguardando estado" até o primeiro snapshot chegar.
+O `sync_request` é **legado e ignorado** pelo desktop atual (que não o trata como comando separado); o cliente não envia mais esse evento. O handler de sync (`handleSyncEvents`) cobre `player_sync`, `queue_sync`, `player_tick` e `permission_denied`.
+
+**Nota:** O `sync_request` era inofensivo enviado a desktops que não implementavam o evento (ignorado silenciosamente); agora o catch-up é automático.
 
 ---
 
