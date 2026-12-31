@@ -10,6 +10,7 @@ interface ChatMessageItemProps {
   onToggleActive: () => void;
   onReply: (message: ChatMessage) => void;
   onReaction: (messageId: number, emoji: string) => void;
+  onDelete?: (messageId: number) => void;
 }
 
 interface ReactionInfo {
@@ -38,6 +39,7 @@ export function ChatMessageItem({
   onToggleActive,
   onReply,
   onReaction,
+  onDelete,
 }: ChatMessageItemProps) {
   const isOwn = Boolean(myDeviceId) && message.sender_id === myDeviceId;
   const isOperator = message.sender_type === 'operator';
@@ -167,6 +169,19 @@ export function ChatMessageItem({
               {emoji}
             </button>
           ))}
+          {isOwn || isOperator && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label="Excluir mensagem"
+              title="Excluir mensagem"
+              onClick={() => onDelete?.(message.id)}
+              className="h-7 w-7 rounded-full text-lumen-on-surface-variant hover:bg-lumen-error-container hover:text-lumen-error"
+            >
+              <Download className="size-3.5" />
+            </Button>
+          )}
         </div>
       )}
     </div>

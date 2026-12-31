@@ -24,15 +24,20 @@ export function useChatRoom() {
   const myDeviceId =
     typeof window !== 'undefined' ? localStorage.getItem('lumen-device-id') : null;
 
+  // Track whether we've already attempted to load history for this connection
+  const historyLoadedRef = useRef<boolean>(false);
+
   // While connecting, consider chatAvailable as false (will update once connected)
   const chatAvailable = isConnected && canChat;
 
   useEffect(() => {
-    if (chatAvailable) {
+    // On mount or when connection establishes, load history if not already loaded
+    if (isConnected && canChat && !historyLoadedRef.current) {
+      historyLoadedRef.current = true;
       send({ event: 'chat_history', limit: 100 });
       setError(null);
     }
-  }, [chatAvailable, send, setError]);
+  }, [isConnected, canChat, send, setError]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll on new messages or typing changes
   useEffect(() => {

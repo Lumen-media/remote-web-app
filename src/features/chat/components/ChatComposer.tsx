@@ -14,6 +14,13 @@ interface ChatComposerProps {
   onAttachClick: () => void;
 }
 
+function charClassName(remaining: number): string {
+  const percent = remaining / 4000;
+  if (percent < 0.2) return 'text-lumen-error';
+  if (percent < 0.5) return 'text-lumen-on-surface-variant';
+  return 'text-lumen-on-surface';
+}
+
 export function ChatComposer({
   text,
   hasReply,
@@ -24,6 +31,9 @@ export function ChatComposer({
   onFileSelected,
   onAttachClick,
 }: ChatComposerProps) {
+  const remaining = Math.max(0, 4000 - text.length);
+  const isNearLimit = remaining < 4000 && remaining > 3800;
+
   return (
     <div className="border-t border-lumen-outline-variant/25 bg-lumen-surface-container-lowest/90 p-2.5 backdrop-blur-xl">
       <div className="flex items-end gap-1.5">
@@ -51,7 +61,7 @@ export function ChatComposer({
           }}
           rows={1}
           placeholder={hasReply ? 'Responder...' : 'Mensagem...'}
-          className="max-h-28 min-h-[40px] flex-1 resize-none rounded-xl border-lumen-outline-variant/30 bg-lumen-surface-container-low py-2"
+          className={`max-h-28 min-h-[40px] flex-1 resize-none rounded-xl border-lumen-outline-variant/30 bg-lumen-surface-container-low py-2 ${isNearLimit ? 'border-lumen-error' : ''}` }
         />
         <Button
           type="button"
@@ -59,12 +69,15 @@ export function ChatComposer({
           size="icon"
           aria-label="Enviar mensagem"
           title="Enviar"
-          disabled={!text.trim() || isSendingFile}
+          disabled={!text.trim() || isSendingFile || remaining <= 0}
           onClick={onSend}
           className="h-10 w-10 shrink-0 rounded-lg bg-lumen-primary-container text-lumen-on-primary hover:bg-lumen-primary-fixed-dim disabled:opacity-50"
         >
           <Send className="size-[18px]" />
         </Button>
+        <span className={`absolute right-2 bottom-2 text-[10px] ${charClassName(remaining)}`}>
+          {remaining} {remaining === 1 ? 'caractere' : 'caracteres'} restantes
+        </span>
       </div>
     </div>
   );
