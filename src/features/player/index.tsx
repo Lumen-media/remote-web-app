@@ -89,7 +89,7 @@ export function PlayerPage() {
         </div>
       </main>
 
-      <BottomNav active="hub" />
+      <BottomNav active="player" />
     </div>
   );
 }

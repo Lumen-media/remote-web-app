@@ -64,7 +64,6 @@ export function NowPlayingCard({
   onToggleLoop,
 }: NowPlayingCardProps) {
   const isPlaying = state === 'playing';
-  const progress = duration > 0 ? Math.min(100, (position / duration) * 100) : 0;
 
   return (
     <Card className="relative flex flex-col gap-3 overflow-hidden rounded-xl border border-lumen-outline-variant/30 bg-lumen-surface-container p-3.5 text-lumen-on-surface shadow-xl">
@@ -116,12 +115,6 @@ export function NowPlayingCard({
           onValueChange={(value) => onSelectPosition(value[0] ?? 0)}
           onValueCommit={(value) => onSeek(value[0] ?? 0)}
         />
-        <div className="h-1 w-full overflow-hidden rounded-full bg-lumen-surface-container-highest">
-          <div
-            className="h-full rounded-full bg-lumen-primary-container"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
       </div>
 
       <div className="grid grid-cols-4 gap-2">
