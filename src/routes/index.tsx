@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ConnectPage } from '@/features/connect';
+import { HubPage } from '@/features/hub';
 
 export const Route = createFileRoute('/')({
-  component: ConnectPage,
+  component: HubPage,
 });
