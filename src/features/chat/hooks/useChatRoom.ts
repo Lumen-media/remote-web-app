@@ -7,7 +7,7 @@ import { usePermission } from '@/stores/useConnectionStore';
 import { BLOCKED_EXTENSIONS, getExtension, MAX_FILE_SIZE } from '../lib/chat-format';
 
 export function useChatRoom() {
-  const { isConnected, send } = useLumenSocket();
+  const { isConnected, isConnecting, send } = useLumenSocket();
   const canChat = usePermission('chat');
   const { messages, typingUsers, error, lastReadId, setLastReadId, setError } = useChatStore();
 
@@ -24,6 +24,7 @@ export function useChatRoom() {
   const myDeviceId =
     typeof window !== 'undefined' ? localStorage.getItem('lumen-device-id') : null;
 
+  // While connecting, consider chatAvailable as false (will update once connected)
   const chatAvailable = isConnected && canChat;
 
   useEffect(() => {
@@ -152,6 +153,7 @@ export function useChatRoom() {
 
   return {
     isConnected,
+    isConnecting,
     chatAvailable,
     messages,
     typingUsers,

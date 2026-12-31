@@ -25,7 +25,8 @@ export function ChatPage() {
         }
       />
 
-      {!chat.chatAvailable ? (
+      {/* Show unavailable only if NOT connected AND NOT connecting (still connecting = wait for auth) */}
+      {!chat.chatAvailable && !chat.isConnecting ? (
         <ChatUnavailable isConnected={chat.isConnected} />
       ) : (
         <main className="flex flex-1 flex-col overflow-hidden pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]">
