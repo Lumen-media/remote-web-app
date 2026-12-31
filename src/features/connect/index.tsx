@@ -17,6 +17,7 @@ import { SessionFooter } from './components/SessionFooter';
 import { useConnectFlow } from './hooks/useConnectFlow';
 import { useConnectForm } from './hooks/useConnectForm';
 import { useQrConnect } from './hooks/useQrConnect';
+import { useDeviceIdentitySettings } from '@/features/settings/hooks/useDeviceIdentitySettings';
 
 export function ConnectPage() {
   const navigate = useNavigate();
@@ -49,6 +50,7 @@ export function ConnectPage() {
     setTokenInput,
   });
 
+  const identity = useDeviceIdentitySettings();
   const [showManual, setShowManual] = useState(false);
 
   const openManualForm = () => {
@@ -73,8 +75,9 @@ export function ConnectPage() {
       <main className="relative flex w-full flex-col px-3.5 pt-[calc(4rem+env(safe-area-inset-top,0px))]">
         <div className="flex w-full flex-col space-y-3.5 pb-24">
           <DeviceIdentityCard
-            deviceName={deviceName}
-            onEdit={() => navigate({ to: '/settings' })}
+            deviceName={identity.deviceName}
+            onDeviceNameChange={identity.setDeviceName}
+            onSaveName={identity.saveDeviceName}
           />
 
           {/* Primary Actions: QR Scanner & Manual Pairing */}

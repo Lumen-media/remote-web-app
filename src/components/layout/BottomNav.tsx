@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router';
-import { Cable, LayoutDashboard, ListMusic, MonitorPlay, MonitorStop, Settings } from 'lucide-react';
+import { Cable, LayoutDashboard, ListMusic, MonitorPlay, MonitorStop } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-export type NavTab = 'hub' | 'presentation' | 'queue' | 'connection' | 'player' | 'settings';
+export type NavTab = 'hub' | 'presentation' | 'queue' | 'connection' | 'player';
 
 const NAV_ITEMS: {
   tab: NavTab;
   label: string;
-  path: '/' | '/hub' | '/presentation' | '/queue' | '/player' | '/settings';
+  path: '/' | '/hub' | '/presentation' | '/queue' | '/player';
   icon: typeof LayoutDashboard;
 }[] = [
   { tab: 'hub', label: 'Hub', path: '/hub', icon: LayoutDashboard },
@@ -16,7 +16,6 @@ const NAV_ITEMS: {
   { tab: 'player', label: 'Player', path: '/player', icon: MonitorStop },
   { tab: 'queue', label: 'Fila & Mídia', path: '/queue', icon: ListMusic },
   { tab: 'connection', label: 'Conexão', path: '/', icon: Cable },
-  { tab: 'settings', label: 'Configurações', path: '/settings', icon: Settings },
 ];
 
 export function BottomNav({ active }: { active: NavTab }) {
