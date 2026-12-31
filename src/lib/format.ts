@@ -12,3 +12,16 @@ export function formatTime(seconds: number): string {
 
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
+
+export type PlaybackState = 'playing' | 'paused' | 'stopped' | 'buffering';
+
+const PLAYBACK_STATE_LABELS: Record<PlaybackState, string> = {
+  playing: 'Em reprodução',
+  paused: 'Pausado',
+  buffering: 'Carregando',
+  stopped: 'Parado',
+};
+
+export function formatPlaybackState(state: PlaybackState): string {
+  return PLAYBACK_STATE_LABELS[state] ?? PLAYBACK_STATE_LABELS.stopped;
+}
