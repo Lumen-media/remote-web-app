@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react-swc';
 import { defineConfig } from 'vite';
+import VitePWA from 'vite-plugin-pwa';
 
 // Plugin para gerar 404.html como fallback SPA para GitHub Pages
 function generate404Page() {
@@ -75,20 +76,6 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
       },
-    }),
-  ],
-      target: 'react',
-      routesDirectory: './src/routes',
-      generatedRouteTree: './src/routeTree.gen.ts',
-      autoCodeSplitting: true,
-      quoteStyle: 'single',
-      semicolons: true,
-      useHash: true,
-    }),
-    react({
-      jsxImportSource: 'react',
-      tsDecorators: false,
-      devTarget: 'es2020',
     }),
   ],
 
