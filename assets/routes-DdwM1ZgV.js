@@ -1,0 +1,1 @@
+import{t}from"./hub-Darbn_BA.js";var e=t;export{e as component};
