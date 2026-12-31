@@ -28,11 +28,7 @@ export function PresentationPage() {
       />
 
       <main
-        className="flex min-h-0 w-full flex-1 flex-col justify-between gap-3 overflow-y-auto px-3.5"
-        style={{
-          paddingTop: 'calc(3.5rem + env(safe-area-inset-top, 0px) + 8px)',
-          paddingBottom: 'calc(4.5rem + env(safe-area-inset-bottom, 0px) + 8px)',
-        }}
+        className="flex min-h-0 w-full flex-1 flex-col justify-between gap-3 overflow-y-auto px-3.5 pt-[calc(3.5rem+env(safe-area-inset-top,0px)+8px)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px)+8px)]"
       >
         <PresentationPreview
           connected={controls.isConnected}

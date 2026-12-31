@@ -11,7 +11,7 @@ export function AppHeader({ connected, actions, compact = false }: AppHeaderProp
   const latency = useConnectionStore((s) => s.latencyMs);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-lumen-surface-container-lowest/85 pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 bg-lumen-surface-container-lowest/85 pt-[env(safe-area-inset-top,0px)] shadow-[0_1px_8px_rgba(0,0,0,0.4)] backdrop-blur-xl">
       <div
         className={`flex items-center justify-between gap-2 px-3.5 ${compact ? 'h-14' : 'h-16'}`}
       >

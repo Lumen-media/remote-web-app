@@ -19,7 +19,7 @@ const NAV_ITEMS: {
 
 export function BottomNav({ active }: { active: NavTab }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-lumen-outline-variant/30 bg-lumen-surface-container-lowest/90 pb-safe shadow-2xl backdrop-blur-xl">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-lumen-outline-variant/30 bg-lumen-surface-container-lowest/90 pb-[env(safe-area-inset-bottom,0px)] shadow-2xl backdrop-blur-xl">
       <div className="flex h-18 items-center justify-around px-4">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

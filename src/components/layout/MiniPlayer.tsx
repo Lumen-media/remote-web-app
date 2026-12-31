@@ -20,7 +20,7 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
   const isPlaying = state === 'playing';
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[72px] z-30 px-3.5 pb-safe">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[72px] z-30 px-3.5 pb-[env(safe-area-inset-bottom,0px)]">
       <div className="pointer-events-auto flex flex-col gap-1.5 rounded-xl border border-lumen-outline-variant/30 bg-lumen-surface-container-lowest/90 p-2.5 shadow-[0_4px_20px_rgba(0,0,0,0.5)] backdrop-blur-xl">
         <div className="h-1 w-full overflow-hidden rounded-full bg-lumen-surface-container-highest">
           <div

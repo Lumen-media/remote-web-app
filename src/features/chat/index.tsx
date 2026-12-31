@@ -385,11 +385,7 @@ export function ChatPage() {
 
       {!chatAvailable ? (
         <main
-          className="flex flex-1 flex-col px-3.5"
-          style={{
-            paddingTop: 'calc(4rem + env(safe-area-inset-top, 0px) + 16px)',
-            paddingBottom: 'calc(4.5rem + env(safe-area-inset-bottom, 0px) + 16px)',
-          }}
+          className="flex flex-1 flex-col px-3.5 pt-[calc(4rem+env(safe-area-inset-top,0px)+16px)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px)+16px)]"
         >
           <Card className="flex flex-col items-center gap-2 rounded-xl border-lumen-outline-variant/30 bg-lumen-surface-container p-6 text-center text-lumen-on-surface shadow-xl">
             <Smile className="size-8 text-lumen-primary" />
@@ -403,11 +399,7 @@ export function ChatPage() {
         </main>
       ) : (
         <main
-          className="flex flex-1 flex-col overflow-hidden"
-          style={{
-            paddingTop: 'calc(4rem + env(safe-area-inset-top, 0px))',
-            paddingBottom: 'calc(4.5rem + env(safe-area-inset-bottom, 0px))',
-          }}
+          className="flex flex-1 flex-col overflow-hidden pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]"
         >
           <div className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
             {messages.length === 0 && (

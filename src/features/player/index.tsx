@@ -194,8 +194,7 @@ export function PlayerPage() {
       />
 
       <main
-        className="relative flex w-full flex-col px-3.5"
-        style={{ paddingTop: 'calc(4rem + env(safe-area-inset-top, 0px))' }}
+        className="relative flex w-full flex-col px-3.5 pt-[calc(4rem+env(safe-area-inset-top,0px))]"
       >
         <div className="flex w-full flex-col gap-3.5 pb-28">
           {/* Now Playing Card */}
