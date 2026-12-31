@@ -38,14 +38,19 @@ export function useChatRoom() {
     bottomRef.current?.scrollIntoView({ block: 'end' });
   }, [messages.length, typingUsers.length]);
 
+  const lastMessageIdRef = useRef<number | null>(null);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll on new messages
   useEffect(() => {
-    if (!chatAvailable || messages.length === 0) return;
-    const lastId = messages[messages.length - 1].id;
+    if (!chatAvailable) return;
+    const lastId = messages[messages.length - 1]?.id ?? null;
+    if (lastId === null || lastId === lastMessageIdRef.current) return;
+    lastMessageIdRef.current = lastId;
     if (lastId > lastReadId) {
       send({ event: 'chat_read', last_read_id: lastId });
       setLastReadId(lastId);
     }
-  }, [chatAvailable, messages, lastReadId, send, setLastReadId]);
+  }, [chatAvailable, lastReadId, send, setLastReadId]);
 
   useEffect(() => {
     return () => {
