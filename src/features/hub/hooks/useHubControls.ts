@@ -58,8 +58,9 @@ export function useHubControls() {
   };
 
   const toggleLock = () => {
-    setLocked((v) => !v);
-    toast(locked ? 'Trava master liberada' : 'Trava master ativada');
+    const nextValue = !locked;
+    setLocked(nextValue);
+    toast(nextValue ? 'Trava master ativada' : 'Trava master liberada');
   };
 
   const notifyCustomizeUnavailable = () => {
