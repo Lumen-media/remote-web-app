@@ -19,6 +19,7 @@ interface HeaderIconButtonProps {
   label: string;
   onClick: () => void;
   tone?: HeaderIconButtonTone;
+  disabled?: boolean;
   className?: string;
   children: ReactNode;
 }
@@ -27,6 +28,7 @@ export function HeaderIconButton({
   label,
   onClick,
   tone = 'surface',
+  disabled,
   className,
   children,
 }: HeaderIconButtonProps) {
@@ -37,6 +39,7 @@ export function HeaderIconButton({
       size="icon"
       aria-label={label}
       title={label}
+      disabled={disabled}
       onClick={onClick}
       className={cn(TONE_CLASSES[tone], className)}
     >
