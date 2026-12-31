@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/Lumen-media/remote-pwa.git"
   },
-  "packageManager": "pnpm@12.3.4",
+  "packageManager": "pnpm@8.15.9",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
