@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useConnectionStore } from '@/stores/useConnectionStore';
 
 interface AppHeaderProps {
   connected: boolean;
@@ -7,8 +8,7 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({ connected, actions, compact = false }: AppHeaderProps) {
-  const latency =
-    typeof window !== 'undefined' ? localStorage.getItem('lumen-latency-ms') : null;
+  const latency = useConnectionStore((s) => s.latencyMs);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-lumen-surface-container-lowest/85 pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.4)] backdrop-blur-xl">
@@ -30,7 +30,7 @@ export function AppHeader({ connected, actions, compact = false }: AppHeaderProp
             LUMEN STUDIO
           </span>
           <span className="font-display text-[10px] font-bold tracking-[0.08em] text-lumen-primary-fixed-dim">
-            {connected && latency ? `${latency}ms` : '--'}
+            {connected && latency != null ? `${latency}ms` : '--'}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">{actions}</div>

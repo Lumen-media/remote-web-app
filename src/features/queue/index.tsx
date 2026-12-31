@@ -1,4 +1,7 @@
-import { createRoute, useNavigate } from '@tanstack/react-router';
+import { DndContext } from '@dnd-kit/core';
+import { SortableContext, useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { useNavigate } from '@tanstack/react-router';
 import {
   ArrowUpDown,
   AudioLines,
@@ -17,9 +20,6 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { DndContext } from '@dnd-kit/core';
-import { SortableContext, useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { MiniPlayer } from '@/components/layout/MiniPlayer';
@@ -33,13 +33,7 @@ import { usePermission } from '@/stores/useConnectionStore';
 import { usePlayerStore } from '@/stores/usePlayerStore';
 import { type QueueItem, useQueueStore } from '@/stores/useQueueStore';
 
-import { Route as RootRoute } from '../__root';
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/queue',
-  component: QueuePage,
-});
 
 function isVideoKind(kind: string): boolean {
   const normalized = kind.toLowerCase();
@@ -144,7 +138,7 @@ function QueueItemSortable({
   );
 }
 
-function QueuePage() {
+export function QueuePage() {
   const navigate = useNavigate();
   const { isConnected, send } = useLumenSocket();
   const canPlayer = usePermission('player');
@@ -305,7 +299,7 @@ function QueuePage() {
               size="icon"
               aria-label="Configurações do dispositivo"
               title="Configurações do dispositivo"
-              onClick={() => navigate({ to: '/settings/page' })}
+              onClick={() => navigate({ to: '/settings' })}
               className="ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90"
             >
               <User className="size-[18px]" />
@@ -596,4 +590,3 @@ function QueuePage() {
   );
 }
 
-export default QueuePage;

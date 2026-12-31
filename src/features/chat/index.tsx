@@ -1,4 +1,4 @@
-import { createRoute, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import {
   ArrowLeft,
   Download,
@@ -23,13 +23,7 @@ import { useLumenSocket } from '@/hooks/useLumenSocket';
 import { useChatStore } from '@/stores/useChatStore';
 import { usePermission } from '@/stores/useConnectionStore';
 
-import { Route as RootRoute } from '../__root';
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/chat',
-  component: ChatPage,
-});
 
 const QUICK_REACTIONS = ['👍', '❤️', '😂', '🙏', '🎉'];
 
@@ -71,7 +65,7 @@ function getExtension(fileName: string): string {
   return dot >= 0 ? fileName.slice(dot).toLowerCase() : '';
 }
 
-function ChatPage() {
+export function ChatPage() {
   const navigate = useNavigate();
   const { isConnected, send } = useLumenSocket();
   const canChat = usePermission('chat');
@@ -369,7 +363,7 @@ function ChatPage() {
               size="icon"
               aria-label="Voltar ao Hub"
               title="Voltar ao Hub"
-              onClick={() => navigate({ to: '/hub/page' })}
+              onClick={() => navigate({ to: '/hub' })}
               className="h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface hover:bg-lumen-surface-container-highest hover:text-lumen-primary"
             >
               <ArrowLeft className="size-[18px]" />
@@ -380,7 +374,7 @@ function ChatPage() {
               size="icon"
               aria-label="Configurações do dispositivo"
               title="Configurações do dispositivo"
-              onClick={() => navigate({ to: '/settings/page' })}
+              onClick={() => navigate({ to: '/settings' })}
               className="ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90"
             >
               <User className="size-[18px]" />

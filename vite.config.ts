@@ -8,11 +8,24 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    react(),
     tanstackRouter({
-      routesDirectory: './src/app',
+      target: 'react',
+      routesDirectory: './src/routes',
+      generatedRouteTree: './src/routeTree.gen.ts',
+      autoCodeSplitting: true,
+      quoteStyle: 'single',
+      semicolons: true,
+    }),
+    react({
+      jsxImportSource: 'react',
+      tsDecorators: false,
+      devTarget: 'es2020',
     }),
   ],
+
+  build: {
+    target: 'es2020',
+  },
 
   resolve: {
     alias: {

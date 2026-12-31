@@ -8,203 +8,203 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './app/__root'
-import { Route as IndexRouteImport } from './app/index'
-import { Route as LayoutRouteImport } from './app/layout'
-import { Route as ChatPageRouteImport } from './app/chat/page'
-import { Route as HubPageRouteImport } from './app/hub/page'
-import { Route as PlayerPageRouteImport } from './app/player/page'
-import { Route as PresentationPageRouteImport } from './app/presentation/page'
-import { Route as QueuePageRouteImport } from './app/queue/page'
-import { Route as SettingsPageRouteImport } from './app/settings/page'
+import { Route as rootRouteImport } from './routes/__root';
+import { Route as IndexRouteImport } from './routes/index';
+import { Route as SplatRouteImport } from './routes/$';
+import { Route as ChatRouteImport } from './routes/chat';
+import { Route as HubRouteImport } from './routes/hub';
+import { Route as PlayerRouteImport } from './routes/player';
+import { Route as PresentationRouteImport } from './routes/presentation';
+import { Route as QueueRouteImport } from './routes/queue';
+import { Route as SettingsRouteImport } from './routes/settings';
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const LayoutRoute = LayoutRouteImport.update({
-  id: '/layout',
-  path: '/layout',
+} as any);
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
-} as any)
-const ChatPageRoute = ChatPageRouteImport.update({
-  id: '/chat/page',
-  path: '/chat/page',
+} as any);
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
-} as any)
-const HubPageRoute = HubPageRouteImport.update({
-  id: '/hub/page',
-  path: '/hub/page',
+} as any);
+const HubRoute = HubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
   getParentRoute: () => rootRouteImport,
-} as any)
-const PlayerPageRoute = PlayerPageRouteImport.update({
-  id: '/player/page',
-  path: '/player/page',
+} as any);
+const PlayerRoute = PlayerRouteImport.update({
+  id: '/player',
+  path: '/player',
   getParentRoute: () => rootRouteImport,
-} as any)
-const PresentationPageRoute = PresentationPageRouteImport.update({
-  id: '/presentation/page',
-  path: '/presentation/page',
+} as any);
+const PresentationRoute = PresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
   getParentRoute: () => rootRouteImport,
-} as any)
-const QueuePageRoute = QueuePageRouteImport.update({
-  id: '/queue/page',
-  path: '/queue/page',
+} as any);
+const QueueRoute = QueueRouteImport.update({
+  id: '/queue',
+  path: '/queue',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsPageRoute = SettingsPageRouteImport.update({
-  id: '/settings/page',
-  path: '/settings/page',
+} as any);
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/layout': typeof LayoutRoute
-  '/chat/page': typeof ChatPageRoute
-  '/hub/page': typeof HubPageRoute
-  '/player/page': typeof PlayerPageRoute
-  '/presentation/page': typeof PresentationPageRoute
-  '/queue/page': typeof QueuePageRoute
-  '/settings/page': typeof SettingsPageRoute
+  '/': typeof IndexRoute;
+  '/$': typeof SplatRoute;
+  '/chat': typeof ChatRoute;
+  '/hub': typeof HubRoute;
+  '/player': typeof PlayerRoute;
+  '/presentation': typeof PresentationRoute;
+  '/queue': typeof QueueRoute;
+  '/settings': typeof SettingsRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/layout': typeof LayoutRoute
-  '/chat/page': typeof ChatPageRoute
-  '/hub/page': typeof HubPageRoute
-  '/player/page': typeof PlayerPageRoute
-  '/presentation/page': typeof PresentationPageRoute
-  '/queue/page': typeof QueuePageRoute
-  '/settings/page': typeof SettingsPageRoute
+  '/': typeof IndexRoute;
+  '/$': typeof SplatRoute;
+  '/chat': typeof ChatRoute;
+  '/hub': typeof HubRoute;
+  '/player': typeof PlayerRoute;
+  '/presentation': typeof PresentationRoute;
+  '/queue': typeof QueueRoute;
+  '/settings': typeof SettingsRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/layout': typeof LayoutRoute
-  '/chat/page': typeof ChatPageRoute
-  '/hub/page': typeof HubPageRoute
-  '/player/page': typeof PlayerPageRoute
-  '/presentation/page': typeof PresentationPageRoute
-  '/queue/page': typeof QueuePageRoute
-  '/settings/page': typeof SettingsPageRoute
+  __root__: typeof rootRouteImport;
+  '/': typeof IndexRoute;
+  '/$': typeof SplatRoute;
+  '/chat': typeof ChatRoute;
+  '/hub': typeof HubRoute;
+  '/player': typeof PlayerRoute;
+  '/presentation': typeof PresentationRoute;
+  '/queue': typeof QueueRoute;
+  '/settings': typeof SettingsRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
-    | '/layout'
-    | '/chat/page'
-    | '/hub/page'
-    | '/player/page'
-    | '/presentation/page'
-    | '/queue/page'
-    | '/settings/page'
-  fileRoutesByTo: FileRoutesByTo
+    | '/$'
+    | '/chat'
+    | '/hub'
+    | '/player'
+    | '/presentation'
+    | '/queue'
+    | '/settings';
+  fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
-    | '/layout'
-    | '/chat/page'
-    | '/hub/page'
-    | '/player/page'
-    | '/presentation/page'
-    | '/queue/page'
-    | '/settings/page'
+    | '/$'
+    | '/chat'
+    | '/hub'
+    | '/player'
+    | '/presentation'
+    | '/queue'
+    | '/settings';
   id:
     | '__root__'
     | '/'
-    | '/layout'
-    | '/chat/page'
-    | '/hub/page'
-    | '/player/page'
-    | '/presentation/page'
-    | '/queue/page'
-    | '/settings/page'
-  fileRoutesById: FileRoutesById
+    | '/$'
+    | '/chat'
+    | '/hub'
+    | '/player'
+    | '/presentation'
+    | '/queue'
+    | '/settings';
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  LayoutRoute: typeof LayoutRoute
-  ChatPageRoute: typeof ChatPageRoute
-  HubPageRoute: typeof HubPageRoute
-  PlayerPageRoute: typeof PlayerPageRoute
-  PresentationPageRoute: typeof PresentationPageRoute
-  QueuePageRoute: typeof QueuePageRoute
-  SettingsPageRoute: typeof SettingsPageRoute
+  IndexRoute: typeof IndexRoute;
+  SplatRoute: typeof SplatRoute;
+  ChatRoute: typeof ChatRoute;
+  HubRoute: typeof HubRoute;
+  PlayerRoute: typeof PlayerRoute;
+  PresentationRoute: typeof PresentationRoute;
+  QueueRoute: typeof QueueRoute;
+  SettingsRoute: typeof SettingsRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/layout': {
-      id: '/layout'
-      path: '/layout'
-      fullPath: '/layout'
-      preLoaderRoute: typeof LayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat/page': {
-      id: '/chat/page'
-      path: '/chat/page'
-      fullPath: '/chat/page'
-      preLoaderRoute: typeof ChatPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hub/page': {
-      id: '/hub/page'
-      path: '/hub/page'
-      fullPath: '/hub/page'
-      preLoaderRoute: typeof HubPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/player/page': {
-      id: '/player/page'
-      path: '/player/page'
-      fullPath: '/player/page'
-      preLoaderRoute: typeof PlayerPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/presentation/page': {
-      id: '/presentation/page'
-      path: '/presentation/page'
-      fullPath: '/presentation/page'
-      preLoaderRoute: typeof PresentationPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/queue/page': {
-      id: '/queue/page'
-      path: '/queue/page'
-      fullPath: '/queue/page'
-      preLoaderRoute: typeof QueuePageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings/page': {
-      id: '/settings/page'
-      path: '/settings/page'
-      fullPath: '/settings/page'
-      preLoaderRoute: typeof SettingsPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/$': {
+      id: '/$';
+      path: '/$';
+      fullPath: '/$';
+      preLoaderRoute: typeof SplatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/chat': {
+      id: '/chat';
+      path: '/chat';
+      fullPath: '/chat';
+      preLoaderRoute: typeof ChatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/hub': {
+      id: '/hub';
+      path: '/hub';
+      fullPath: '/hub';
+      preLoaderRoute: typeof HubRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/player': {
+      id: '/player';
+      path: '/player';
+      fullPath: '/player';
+      preLoaderRoute: typeof PlayerRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/presentation': {
+      id: '/presentation';
+      path: '/presentation';
+      fullPath: '/presentation';
+      preLoaderRoute: typeof PresentationRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/queue': {
+      id: '/queue';
+      path: '/queue';
+      fullPath: '/queue';
+      preLoaderRoute: typeof QueueRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/settings': {
+      id: '/settings';
+      path: '/settings';
+      fullPath: '/settings';
+      preLoaderRoute: typeof SettingsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  LayoutRoute: LayoutRoute,
-  ChatPageRoute: ChatPageRoute,
-  HubPageRoute: HubPageRoute,
-  PlayerPageRoute: PlayerPageRoute,
-  PresentationPageRoute: PresentationPageRoute,
-  QueuePageRoute: QueuePageRoute,
-  SettingsPageRoute: SettingsPageRoute,
-}
+  SplatRoute: SplatRoute,
+  ChatRoute: ChatRoute,
+  HubRoute: HubRoute,
+  PlayerRoute: PlayerRoute,
+  PresentationRoute: PresentationRoute,
+  QueueRoute: QueueRoute,
+  SettingsRoute: SettingsRoute,
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();

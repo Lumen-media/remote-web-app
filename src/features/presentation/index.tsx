@@ -1,5 +1,3 @@
-import { createRoute } from '@tanstack/react-router';
-import { Route as RootRoute } from '@/app/__root';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { PresentationBackgroundCard } from './components/PresentationBackgroundCard';
@@ -10,13 +8,8 @@ import { PresentationTransport } from './components/PresentationTransport';
 import { usePresentationControls } from './hooks/usePresentationControls';
 import { usePresentationPreview } from './hooks/usePresentationPreview';
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/presentation',
-  component: PresentationPage,
-});
 
-function PresentationPage() {
+export function PresentationPage() {
   const controls = usePresentationControls();
   const preview = usePresentationPreview();
 

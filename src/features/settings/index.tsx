@@ -1,4 +1,4 @@
-import { createRoute, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import {
   ArrowLeft,
   Check,
@@ -23,13 +23,7 @@ import { useLumenSocket } from '@/hooks/useLumenSocket';
 import { useConnectionStore } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 
-import { Route as RootRoute } from '../__root';
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/settings',
-  component: SettingsPage,
-});
 
 const PERMISSION_LABELS: Record<string, string> = {
   player: 'Player',
@@ -41,7 +35,7 @@ const PERMISSION_LABELS: Record<string, string> = {
   presentation: 'Apresentação',
 };
 
-function SettingsPage() {
+export function SettingsPage() {
   const navigate = useNavigate();
   const { isConnected, auth, disconnect, forgetDevice } = useLumenSocket();
   const connectedHost = useConnectionStore((s) => s.connectedHost);

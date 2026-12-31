@@ -158,8 +158,8 @@ export function usePresentationControls() {
     toast(isLocked ? 'Trava liberada' : 'Controles travados');
   };
 
-  const openSettings = () => navigate({ to: '/settings/page' });
-  const exitToHub = () => navigate({ to: '/hub/page' });
+  const openSettings = () => navigate({ to: '/settings' });
+  const exitToHub = () => navigate({ to: '/hub' });
 
   const quickKeys: QuickKey[] = [
     {

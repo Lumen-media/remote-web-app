@@ -1,12 +1,10 @@
-'use client';
-
 import * as Primitive from '@radix-ui/react-slider';
 
 import { cn } from '@/lib/utils';
 
-const Slider = (props: Primitive.SliderProps) => (
+const Slider = ({ className, ...props }: Primitive.SliderProps) => (
   <Primitive.Root
-    className={cn('relative flex w-full touch-none select-none items-center', props.className || '')}
+    className={cn('relative flex w-full touch-none select-none items-center', className)}
     {...props}
   >
     <Primitive.Track className="relative h-1.5 grow overflow-hidden rounded-full bg-lumen-surface-container-highest">

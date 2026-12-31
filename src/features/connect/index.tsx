@@ -1,9 +1,8 @@
-import { createRoute, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import { Activity, ArrowRight, ChevronRight, Copy, Link2Off, Lock, Monitor, Network, Pencil, QrCode, RefreshCw, Search, ShieldCheck, Smartphone, Trash2, User, Wifi, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { socket } from '@/api/lumen-socket';
-import { Route as RootRoute } from '@/app/__root';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Button } from '@/components/ui/button';
@@ -29,13 +28,8 @@ async function checkLocalNetworkPermission(): Promise<PermissionState | 'denied'
   }
 }
 
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/',
-  component: IndexComponent,
-});
 
-function IndexComponent() {
+export function ConnectPage() {
   const navigate = useNavigate();
   const { pairedDevices, removePairedDevice } = useDeviceStore();
   const {
@@ -302,7 +296,7 @@ function IndexComponent() {
               aria-label="Configurações do dispositivo"
               title="Configurações do dispositivo"
               className="ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90"
-              onClick={() => navigate({ to: '/settings/page' })}
+              onClick={() => navigate({ to: '/settings' })}
             >
               <User className="size-[18px]" />
             </Button>
@@ -342,7 +336,7 @@ function IndexComponent() {
               <Button
                 type="button"
                 variant="ghost"
-                onClick={() => navigate({ to: '/settings/page' })}
+                onClick={() => navigate({ to: '/settings' })}
                 className="h-8 shrink-0 gap-1 rounded-lg bg-lumen-surface-container-high px-2.5 text-[12px] font-semibold text-lumen-secondary hover:bg-lumen-secondary-container hover:text-lumen-secondary"
                 title="Renomear dispositivo"
               >

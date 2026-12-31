@@ -1,4 +1,4 @@
-import { createRoute, useNavigate } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
 import {
   Cable,
   Clapperboard,
@@ -30,15 +30,7 @@ import { usePlayerStore } from '@/stores/usePlayerStore';
 import { usePresentationStore } from '@/stores/usePresentationStore';
 import { useQueueStore } from '@/stores/useQueueStore';
 
-import { Route as RootRoute } from '../__root';
-
-export const Route = createRoute({
-  getParentRoute: () => RootRoute,
-  path: '/hub',
-  component: HubPage,
-});
-
-function HubPage() {
+export function HubPage() {
   const navigate = useNavigate();
   const { isConnected, send } = useLumenSocket();
   const canPresentation = usePermission('presentation');
@@ -134,28 +126,28 @@ function HubPage() {
       subtitle: currentMedia?.title || 'Nenhuma faixa sincronizada',
       icon: Music,
       color: 'text-lumen-primary',
-      path: '/player/page' as const,
+      path: '/player' as const,
     },
     {
       title: 'PPTX & Slides',
       subtitle: totalSlides > 0 ? `${totalSlides} slides carregados` : 'Nenhum deck carregado',
       icon: Presentation,
       color: 'text-lumen-primary-fixed-dim',
-      path: '/presentation/page' as const,
+      path: '/presentation' as const,
     },
     {
       title: 'Mídia & BGM',
       subtitle: items.length > 0 ? `${items.length} itens na fila` : 'Fila vazia',
       icon: Clapperboard,
       color: 'text-lumen-secondary',
-      path: '/queue/page' as const,
+      path: '/queue' as const,
     },
     {
       title: 'Chat & Interação',
       subtitle: 'Mensagens e reações',
       icon: MessageSquare,
       color: 'text-lumen-tertiary',
-      path: '/chat/page' as const,
+      path: '/chat' as const,
     },
     {
       title: 'Conexão & Pareamento',
@@ -169,7 +161,7 @@ function HubPage() {
       subtitle: 'Nome do dispositivo',
       icon: Settings2,
       color: 'text-lumen-secondary-fixed',
-      path: '/settings/page' as const,
+      path: '/settings' as const,
     },
   ];
 
@@ -228,7 +220,7 @@ function HubPage() {
               size="icon"
               aria-label="Configurações do dispositivo"
               title="Configurações do dispositivo"
-              onClick={() => navigate({ to: '/settings/page' })}
+              onClick={() => navigate({ to: '/settings' })}
               className="ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90"
             >
               <User className="size-[18px]" />
@@ -249,12 +241,12 @@ function HubPage() {
                 {isConnected && (
                   <span className="absolute inset-0 animate-ping rounded-full bg-lumen-primary-container opacity-75" />
                 )}
-                <span
-                  className={`relative h-2.5 w-2.5 rounded-full ${
-                    isConnected ? 'bg-lumen-primary-container' : 'bg-lumen-outline'
-                  }`}
-                />
               </span>
+              <span
+                className={`relative h-2.5 w-2.5 rounded-full ${
+                  isConnected ? 'bg-lumen-primary-container' : 'bg-lumen-outline'
+                }`}
+              />
               <div className="flex min-w-0 flex-col">
                 <span className="truncate font-display text-[13px] font-bold tracking-[0.08em] text-lumen-on-surface">
                   {desktopName}
@@ -343,7 +335,7 @@ function HubPage() {
               <Button
                 type="button"
                 variant="ghost"
-                onClick={() => navigate({ to: '/presentation/page' })}
+                onClick={() => navigate({ to: '/presentation' })}
                 className="h-12 gap-1.5 rounded-lg bg-lumen-primary-container text-lumen-on-primary-container hover:bg-lumen-primary-fixed-dim"
               >
                 <MonitorPlay className="size-5" />
