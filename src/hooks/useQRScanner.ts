@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface QRScanResult {
   ip: string;
@@ -10,12 +10,29 @@ export function useQRScanner() {
   const [scanning, setScanning] = useState(false);
   const [result, setResult] = useState<QRScanResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const html5QrcodeRef = useRef<any>(null);
+  const html5QrcodeRef = useRef<{ stop: () => Promise<void> } | null>(null);
   const isScanningRef = useRef(false);
+
+  const stopScanning = useCallback(async () => {
+    if (!isScanningRef.current) return;
+
+    isScanningRef.current = false;
+
+    if (html5QrcodeRef.current) {
+      try {
+        await html5QrcodeRef.current.stop();
+      } catch (e) {
+        console.debug('Error stopping scanner:', e);
+      }
+      html5QrcodeRef.current = null;
+    }
+
+    setScanning(false);
+  }, []);
 
   const startScanning = useCallback(async () => {
     if (isScanningRef.current) return;
-    
+
     setScanning(true);
     setError(null);
     setResult(null);
@@ -28,10 +45,10 @@ export function useQRScanner() {
 
       await html5Qrcode.start(
         { facingMode: 'environment' },
-        { 
-          fps: 10, 
+        {
+          fps: 10,
           qrbox: { width: 250, height: 250 },
-          aspectRatio: 1.0
+          aspectRatio: 1.0,
         },
         (decodedText: string) => {
           try {
@@ -40,12 +57,12 @@ export function useQRScanner() {
               setResult(data);
               stopScanning();
             }
-          } catch (e) {
+          } catch {
             // Ignore invalid QR codes
             console.debug('Invalid QR data:', decodedText);
           }
         },
-        (errorMessage: string) => {
+        () => {
           // Not an error, just scan attempts
         }
       );
@@ -55,24 +72,7 @@ export function useQRScanner() {
       setScanning(false);
       isScanningRef.current = false;
     }
-  }, []);
-
-  const stopScanning = useCallback(async () => {
-    if (!isScanningRef.current) return;
-    
-    isScanningRef.current = false;
-    
-    if (html5QrcodeRef.current) {
-      try {
-        await html5QrcodeRef.current.stop();
-      } catch (e) {
-        console.debug('Error stopping scanner:', e);
-      }
-      html5QrcodeRef.current = null;
-    }
-    
-    setScanning(false);
-  }, []);
+  }, [stopScanning]);
 
   const clearResult = useCallback(() => {
     setResult(null);
@@ -93,6 +93,6 @@ export function useQRScanner() {
     startScanning,
     stopScanning,
     clearResult,
-    isBarcodeDetectionAvailable: true, // Always true since we use library
+    isBarcodeDetectionAvailable: true,
   };
 }

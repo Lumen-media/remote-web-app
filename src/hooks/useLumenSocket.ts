@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 import { toast } from 'sonner';
-import { type ClientEvent, type SocketCloseInfo, socket } from '@/api/lumen-socket';
 import { handleSyncEvents } from '@/api/handle-sync-events';
-import { useQueueStore } from '@/stores/useQueueStore';
-import { usePlayerStore } from '@/stores/usePlayerStore';
+import { type ClientEvent, type SocketCloseInfo, socket } from '@/api/lumen-socket';
 import type {
   AuthFail,
   AuthOk,
@@ -23,7 +21,9 @@ import { getDeviceName } from '@/lib/device-name';
 import { useChatStore } from '@/stores/useChatStore';
 import { useConnectionStore } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
+import { usePlayerStore } from '@/stores/usePlayerStore';
 import { usePresentationStore } from '@/stores/usePresentationStore';
+import { useQueueStore } from '@/stores/useQueueStore';
 
 let connectStartedAt: number | null = null;
 
@@ -77,7 +77,6 @@ export function useLumenSocketBridge() {
         if (connectStartedAt !== null) {
           const measured = Math.max(0, Math.round(performance.now() - connectStartedAt));
           store.setLatency(measured);
-          localStorage.setItem('lumen-latency-ms', String(measured));
           connectStartedAt = null;
         }
 
