@@ -7,6 +7,8 @@ import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/remote-web-app/',
+
   plugins: [
     tailwindcss(),
     tanstackRouter({
@@ -16,6 +18,7 @@ export default defineConfig({
       autoCodeSplitting: true,
       quoteStyle: 'single',
       semicolons: true,
+      useHash: true,
     }),
     react({
       jsxImportSource: 'react',
