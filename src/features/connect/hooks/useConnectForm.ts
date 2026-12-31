@@ -1,11 +1,6 @@
 import { useRef, useState } from 'react';
 import { getDeviceName } from '@/lib/device-name';
 
-export interface ConnectFormValues {
-  ipInput: string;
-  tokenInput: string;
-}
-
 export interface UseConnectFormReturn {
   ipInput: string;
   tokenInput: string;
@@ -13,8 +8,6 @@ export interface UseConnectFormReturn {
   setTokenInput: (value: string) => void;
   ipInputRef: React.RefObject<HTMLInputElement | null>;
   deviceName: string;
-  localNetworkPermission: PermissionState | 'denied';
-  setLocalNetworkPermission: (val: PermissionState | 'denied') => void;
   parseHostPort: (input: string) => { host: string; port: number };
   handlePaste: (e: React.ClipboardEvent<HTMLInputElement>) => void;
 }
@@ -22,9 +15,6 @@ export interface UseConnectFormReturn {
 export function useConnectForm(): UseConnectFormReturn {
   const [ipInput, setIpInput] = useState('');
   const [tokenInput, setTokenInput] = useState('');
-  const [localNetworkPermission, setLocalNetworkPermission] = useState<
-    PermissionState | 'denied'
-  >('denied');
   const ipInputRef = useRef<HTMLInputElement>(null);
   const [deviceName] = useState<string>(() => {
     if (typeof window === 'undefined') return 'lumen-pwa';
@@ -65,8 +55,6 @@ export function useConnectForm(): UseConnectFormReturn {
     setTokenInput,
     ipInputRef,
     deviceName,
-    localNetworkPermission,
-    setLocalNetworkPermission,
     parseHostPort,
     handlePaste,
   };
