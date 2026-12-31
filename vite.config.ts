@@ -2,7 +2,6 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react-swc';
-import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
 
 // Plugin para gerar 404.html como fallback SPA para GitHub Pages
@@ -23,6 +22,59 @@ function generate404Page() {
   };
 }
 
+// Plugin para copiar assets do public para dist com caminhos corretos
+function copyAssets() {
+  return {
+    name: 'copy-assets',
+    writeBundle() {
+      const fs = require('fs');
+      // Copiar manifest.webmanifest
+      if (fs.existsSync(path.resolve(__dirname, 'public/manifest.webmanifest'))) {
+        const sourceManifest = fs.readFileSync(
+          path.resolve(__dirname, 'public/manifest.webmanifest'),
+          'utf-8'
+        );
+        fs.writeFileSync(
+          path.resolve(__dirname, 'dist/manifest.webmanifest'),
+          sourceManifest
+        );
+      }
+      // Copiar favicons
+      const favicons = ['favicon.svg', 'favicon-192.png', 'favicon-512.png'];
+      for (const favicon of favicons) {
+        const sourcePath = path.resolve(__dirname, 'public', favicon);
+        if (fs.existsSync(sourcePath)) {
+          fs.copyFileSync(sourcePath, path.resolve(__dirname, 'dist', favicon));
+        }
+      }
+    },
+  };
+}
+
+// Plugin para corrigir caminhos no index.html pós-build
+function fixHtmlPaths() {
+  return {
+    name: 'fix-html-paths',
+    writeBundle() {
+      const fs = require('fs');
+      const indexHtml = fs.readFileSync(
+        path.resolve(__dirname, 'dist/index.html'),
+        'utf-8'
+      );
+      // Corrigir caminhos de favicon e manifest
+      const fixedHtml = indexHtml
+        .replace(/href="\/favicon\.svg"/g, 'href="/remote-web-app/favicon.svg"')
+        .replace(/href="\/favicon-192\.png"/g, 'href="/remote-web-app/favicon-192.png"')
+        .replace(/href="\/favicon-512\.png"/g, 'href="/remote-web-app/favicon-512.png"')
+        .replace(/href="\/manifest\.webmanifest"/g, 'href="/remote-web-app/manifest.webmanifest"');
+      fs.writeFileSync(
+        path.resolve(__dirname, 'dist/index.html'),
+        fixedHtml
+      );
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: '/remote-web-app/',
@@ -30,6 +82,8 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     generate404Page(),
+    copyAssets(),
+    fixHtmlPaths(),
     tanstackRouter({
       target: 'react',
       routesDirectory: './src/routes',
@@ -43,38 +97,6 @@ export default defineConfig({
       jsxImportSource: 'react',
       tsDecorators: false,
       devTarget: 'es2020',
-    }),
-    VitePWA({
-      registerType: 'autoUpdate',
-      manifest: {
-        name: 'Lumen PWA Remote',
-        short_name: 'Lumen Remote',
-        description: 'Remote control for Lumen Desktop',
-        start_url: '/remote-web-app/',
-        display: 'standalone',
-        background_color: 'oklch(0.92 0.015 95)',
-        theme_color: 'oklch(0.62 0.15 275)',
-        icons: [
-          {
-            src: '/remote-web-app/favicon.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml',
-          },
-          {
-            src: '/remote-web-app/favicon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: '/remote-web-app/favicon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
-      },
     }),
   ],
 
