@@ -24,7 +24,7 @@ function generate404Page() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/remote-web-app/',
+  base: '/',  // <--- TESTE: usando base raiz
 
   plugins: [
     tailwindcss(),
