@@ -1,7 +1,7 @@
 import { Activity, Copy, Link2Off, Lock, RefreshCw, Wifi } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import type { AutoConnectStatus } from '../hooks/useAutoConnect';
+import type { AutoConnectStatus } from '@/stores/useConnectionStore';
 
 interface ConnectionStatusCardProps {
   connected: boolean;

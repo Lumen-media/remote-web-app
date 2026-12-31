@@ -14,7 +14,6 @@ import { ManualConnectForm } from './components/ManualConnectForm';
 import { PairedDevicesSection } from './components/PairedDevicesSection';
 import { QrScannerModal } from './components/QrScannerModal';
 import { SessionFooter } from './components/SessionFooter';
-import { useAutoConnect } from './hooks/useAutoConnect';
 import { useConnectFlow } from './hooks/useConnectFlow';
 import { useConnectForm } from './hooks/useConnectForm';
 import { useQrConnect } from './hooks/useQrConnect';
@@ -23,6 +22,9 @@ export function ConnectPage() {
   const navigate = useNavigate();
   const { pairedDevices, removePairedDevice } = useDeviceStore();
   const latencyMs = useConnectionStore((s) => s.latencyMs);
+  const autoConnectStatus = useConnectionStore((s) => s.autoConnectStatus);
+  const autoConnectDevice = useConnectionStore((s) => s.autoConnectDevice);
+  const localNetworkPermission = useConnectionStore((s) => s.localNetworkPermission);
 
   const {
     ipInput,
@@ -35,15 +37,11 @@ export function ConnectPage() {
     handlePaste,
   } = useConnectForm();
 
-  const { autoConnectStatus, autoConnectDevice, localNetworkPermission, startManualConnect } =
-    useAutoConnect();
-
   const flow = useConnectFlow({
     ipInput,
     tokenInput,
     parseHostPort,
     localNetworkPermission,
-    startManualConnect,
   });
 
   const { showScanner, scanner, openScanner, closeScanner } = useQrConnect({
@@ -121,6 +119,7 @@ export function ConnectPage() {
             autoConnectDevice={autoConnectDevice}
             socketError={flow.socketError}
             permissionError={flow.permissionError}
+            localNetworkPermission={localNetworkPermission}
           />
 
           {/* Known & Paired Devices List */}

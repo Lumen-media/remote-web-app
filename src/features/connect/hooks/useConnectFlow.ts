@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { socket } from '@/api/lumen-socket';
 import { useLumenSocket } from '@/hooks/useLumenSocket';
+import { cancelAutoConnect } from '@/lib/auto-connect-controller';
 import { getDeviceName } from '@/lib/device-name';
+import type { LocalNetworkPermission } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 import { checkLocalNetworkPermission } from '../lib/local-network';
 
@@ -10,8 +12,7 @@ interface UseConnectFlowOptions {
   ipInput: string;
   tokenInput: string;
   parseHostPort: (input: string) => { host: string; port: number };
-  localNetworkPermission: PermissionState | 'denied';
-  startManualConnect: () => void;
+  localNetworkPermission: LocalNetworkPermission;
 }
 
 function getOrCreateDeviceIdentity() {
@@ -36,7 +37,6 @@ export function useConnectFlow({
   tokenInput,
   parseHostPort,
   localNetworkPermission,
-  startManualConnect,
 }: UseConnectFlowOptions) {
   const { pairedDevices } = useDeviceStore();
   const { auth, error: socketError, isConnected, connect, send, disconnect } = useLumenSocket();
@@ -48,7 +48,10 @@ export function useConnectFlow({
 
   const handleConnect = async () => {
     if (!ipInput.trim() || !tokenInput.trim()) return;
-    startManualConnect();
+
+    // Cancel any ongoing auto-connect when starting manual connection
+    cancelAutoConnect();
+
     setConnecting(true);
     setPermissionError(false);
 
@@ -102,7 +105,9 @@ export function useConnectFlow({
   };
 
   const connectPairedDevice = (device: { host: string; port: number; accessToken: string }) => {
-    startManualConnect();
+    // Cancel any ongoing auto-connect when connecting a paired device
+    cancelAutoConnect();
+
     const { deviceId } = getOrCreateDeviceIdentity();
     const token = device.accessToken || localStorage.getItem('lumen-access-token') || '';
 

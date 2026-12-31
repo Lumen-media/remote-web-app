@@ -73,6 +73,8 @@ export function useLumenSocketBridge() {
         store.setConnecting(false);
         store.setError(null);
         store.setEndpoint(socket.host, socket.port);
+        store.setAutoConnectStatus('idle');
+        store.setAutoConnectDevice(null);
 
         if (connectStartedAt !== null) {
           const measured = Math.max(0, Math.round(performance.now() - connectStartedAt));

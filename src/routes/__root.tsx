@@ -1,6 +1,7 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { Toaster } from 'sonner';
+import { useAutoConnectBootstrap } from '@/hooks/useAutoConnectBootstrap';
 import { useLumenSocketBridge } from '@/hooks/useLumenSocket';
 import { applyTheme, useThemeStore } from '@/stores/useThemeStore';
 
@@ -31,6 +32,10 @@ function RootComponent() {
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
+
+  // Bootstrap auto-connect: mounted once, subscribes to devices, starts auto-connect
+  // The 'started' flag in the controller prevents double execution (StrictMode)
+  useAutoConnectBootstrap();
 
   useLumenSocketBridge();
 
