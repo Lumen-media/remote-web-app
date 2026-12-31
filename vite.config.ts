@@ -24,7 +24,7 @@ function generate404Page() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/',  // <--- TESTE: usando base raiz
+  base: '/',  // TESTE: base raiz para ver se é o subpath que tava quebrando
 
   plugins: [
     tailwindcss(),
