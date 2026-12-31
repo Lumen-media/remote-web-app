@@ -277,7 +277,7 @@ function PresentationPage() {
       />
 
       <main
-        className="mx-auto flex w-full max-w-md flex-1 flex-col justify-between gap-3 overflow-hidden px-3.5"
+        className="mx-auto flex w-full flex-1 flex-col justify-between gap-3 overflow-hidden px-3.5"
         style={{
           paddingTop: 'calc(3.5rem + env(safe-area-inset-top, 0px) + 8px)',
           paddingBottom: 'calc(4.5rem + env(safe-area-inset-bottom, 0px) + 8px)',
