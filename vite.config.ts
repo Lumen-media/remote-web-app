@@ -3,7 +3,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react-swc';
 import { defineConfig } from 'vite';
-import VitePWA from 'vite-plugin-pwa';
 
 // Plugin para gerar 404.html como fallback SPA para GitHub Pages
 function generate404Page() {
@@ -43,39 +42,6 @@ export default defineConfig({
       jsxImportSource: 'react',
       tsDecorators: false,
       devTarget: 'es2020',
-    }),
-    VitePWA({
-      registerType: 'manualUpdate',
-      base: '/remote-web-app/',
-      manifest: {
-        name: 'Lumen PWA Remote',
-        short_name: 'Lumen Remote',
-        description: 'Remote control for Lumen Desktop',
-        start_url: '/remote-web-app/',
-        display: 'standalone',
-        background_color: 'oklch(0.92 0.015 95)',
-        theme_color: 'oklch(0.62 0.15 275)',
-        icons: [
-          {
-            src: 'favicon.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml',
-          },
-          {
-            src: 'favicon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-          },
-          {
-            src: 'favicon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-          },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
-      },
     }),
   ],
 
