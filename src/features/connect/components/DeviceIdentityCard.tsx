@@ -2,6 +2,8 @@ import { Pencil, Smartphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
+import { useEffect } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
 import { Input } from '@/components/ui/input';
 
 interface DeviceIdentityCardProps {
@@ -15,6 +17,14 @@ export function DeviceIdentityCard({
   onDeviceNameChange,
   onSaveName,
 }: DeviceIdentityCardProps) {
+  const [debouncedName] = useDebounceValue(deviceName, 500);
+
+  useEffect(() => {
+    if (debouncedName.trim()) {
+      onSaveName();
+    }
+  }, [debouncedName, onSaveName]);
+
   return (
     <Card className="flex flex-col space-y-2 rounded-xl border border-lumen-outline-variant/30 bg-lumen-surface-container p-3.5 text-lumen-on-surface shadow-xl">
       <div className="flex items-center justify-between">
@@ -33,18 +43,8 @@ export function DeviceIdentityCard({
           value={deviceName}
           onChange={(e) => onDeviceNameChange(e.target.value)}
           placeholder="Nome do dispositivo"
-          className="flex-1 bg-lumen-surface-container-low text-[14px] font-bold text-lumen-on-surface"
+          className="flex-1 border-0 bg-lumen-surface-container-low text-[14px] font-bold text-lumen-on-surface shadow-none focus-visible:ring-0"
         />
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={onSaveName}
-          className="h-8 shrink-0 gap-1 rounded-lg bg-lumen-primary-container px-2.5 text-[12px] font-semibold text-lumen-on-primary hover:bg-lumen-primary-fixed-dim"
-          title="Salvar nome"
-        >
-          <Pencil className="size-[15px]" />
-          <span>Salvar</span>
-        </Button>
       </div>
     </Card>
   );
