@@ -1,0 +1,46 @@
+import type { ReactNode } from 'react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+export type HeaderIconButtonTone = 'surface' | 'highlight' | 'muted' | 'primary';
+
+const TONE_CLASSES: Record<HeaderIconButtonTone, string> = {
+  surface:
+    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+  highlight:
+    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-primary-fixed-dim hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+  muted:
+    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+  primary:
+    'ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90',
+};
+
+interface HeaderIconButtonProps {
+  label: string;
+  onClick: () => void;
+  tone?: HeaderIconButtonTone;
+  className?: string;
+  children: ReactNode;
+}
+
+export function HeaderIconButton({
+  label,
+  onClick,
+  tone = 'surface',
+  className,
+  children,
+}: HeaderIconButtonProps) {
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={cn(TONE_CLASSES[tone], className)}
+    >
+      {children}
+    </Button>
+  );
+}
