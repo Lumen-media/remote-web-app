@@ -11,15 +11,23 @@ import { useConnectionStore } from '@/stores/useConnectionStore';
 const STREAM_TYPE = 'app_preview' as const;
 
 const STREAM_ERROR_MESSAGES: Record<string, string> = {
-  no_permission: 'Sem permissão de streaming',
-  invalid_stream_type: 'Tipo de stream inválido',
-  capture_not_ready: 'Captura de tela não está pronta no desktop',
-  not_enabled: 'Streaming desativado no desktop',
-  peer_not_found: 'Sessão de stream não encontrada',
+  no_permission: 'Streaming permission denied',
+  invalid_stream_type: 'Invalid stream type',
+  capture_not_ready: 'Screen not ready for capture on desktop',
+  not_enabled: 'Streaming disabled on desktop',
+  peer_not_found: 'Stream session not found',
 };
 
 /**
  * Desktop app preview (WebRTC, H264) using the app_preview stream contract.
+ * 
+ * Contract:
+ * - `start()` → triggers WebRTC offer/answer, sets `isStreaming=true` when track is received.
+ * - `stop()` → unsubscribes, cleans up peer connection, sets `isStreaming=false`.
+ * - `canStream` → `true` when connected + streaming permission granted.
+ * - `isStreaming` → becomes `true` after a remote track is attached.
+ * - `error` → populated from `STREAM_ERROR_MESSAGES` or a generic message; reset by `start()`.
+ * - Cleanup on unmount → `stop()` is called automatically.
  */
 export function useAppPreviewStream() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -103,7 +111,7 @@ export function useAppPreviewStream() {
           });
         } catch (err) {
           console.error('Failed to answer stream offer:', err);
-          setError('Falha ao negociar o vídeo');
+          setError('Failed to negotiate video');
           setIsConnecting(false);
         }
       })

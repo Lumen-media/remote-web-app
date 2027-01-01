@@ -26,6 +26,7 @@ function onCancel(listener: () => void): () => void {
 
 type AuthResult = 'ok' | 'fail' | 'timeout' | 'cancelled';
 
+/** Waits for auth_ok/auth_fail after sending `auth`; resolves 'timeout' after `timeoutMs`, 'cancelled' if cancelAutoConnect() fires. */
 function waitForAuth(timeoutMs = AUTH_TIMEOUT_MS): Promise<AuthResult> {
   return new Promise((resolve) => {
     let done = false;
@@ -65,6 +66,7 @@ type RaceOutcome<T> =
 
 // Lets an in-flight socket.connect() be abandoned immediately on cancel,
 // without touching the socket (a manual connect may own it by then).
+/** Races `promise` against a cancel signal; resolves {status:'cancelled'} if cancelAutoConnect() fires first. The underlying promise is never aborted. */
 function raceCancel<T>(promise: Promise<T>): Promise<RaceOutcome<T>> {
   return new Promise((resolve) => {
     let settled = false;
@@ -83,6 +85,7 @@ function raceCancel<T>(promise: Promise<T>): Promise<RaceOutcome<T>> {
   });
 }
 
+/** Resolves 'done' after `ms`, or 'cancelled' if cancelAutoConnect() fires first. */
 function sleep(ms: number): Promise<'done' | 'cancelled'> {
   return new Promise((resolve) => {
     let done = false;
@@ -113,6 +116,7 @@ function setAutoConnectState(
   store.setAutoConnectDevice(device);
 }
 
+/** Runs the one-shot auto-connect flow: no-op if already connected/connecting/authed or no paired devices; checks local-network permission, then tries each paired device (newest first) up to MAX_ATTEMPTS with exponential backoff; sets status 'connecting' → 'idle' on success or 'failed' when all attempts are exhausted. */
 async function doAutoConnect(myGeneration: number): Promise<void> {
   const isCancelled = () => myGeneration !== generation;
 

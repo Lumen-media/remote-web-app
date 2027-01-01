@@ -68,7 +68,7 @@ export function useQRScanner() {
       );
     } catch (e) {
       console.error('QR Scanner error:', e);
-      setError('Falha ao acessar a câmera. Verifique as permissões.');
+      setError('Failed to access camera. Check permissions.');
       setScanning(false);
       isScanningRef.current = false;
     }

@@ -143,12 +143,22 @@ export interface SocketCloseInfo {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type EventCallback = (payload?: any) => void;
 
+/**
+ * WebSocket connection to Lumen Desktop.
+ * Lifecycle: connect() → open → message handlers → close/disconnect.
+ * send() drops the event when the socket is not OPEN.
+ */
+
 export class LumenSocket {
   private ws: WebSocket | null = null;
   private eventHandlers: Map<string, EventCallback[]> = new Map();
   private storedHost = '';
   private storedPort = 8080;
 
+  /**
+   * Establishes a WebSocket connection to `ws://host:port`.
+   * Rejects if the connection fails or is closed before opening.
+   */
   connect(host: string, port: number = 8080): Promise<void> {
     return new Promise((resolve, reject) => {
       this.storedHost = host;
@@ -220,12 +230,19 @@ export class LumenSocket {
   }
 
   send(event: ClientEvent): void {
+    /**
+     * Sends a client event over the WebSocket.
+     * Drops the event silently if the socket is not OPEN.
+     */
     if (this.ws?.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify(event));
     }
   }
 
   on(eventName: string, callback: EventCallback): () => void {
+    /**
+     * Subscribes to a server event. Returns an unsubscribe function.
+     */
     if (!this.eventHandlers.has(eventName)) {
       this.eventHandlers.set(eventName, []);
     }
@@ -242,6 +259,9 @@ export class LumenSocket {
   }
 
   disconnect(): void {
+    /**
+     * Closes the WebSocket connection if open.
+     */
     if (this.ws) {
       const old = this.ws;
       old.onopen = null;

@@ -28,28 +28,28 @@ import { useQueueStore } from '@/stores/useQueueStore';
 let connectStartedAt: number | null = null;
 
 const CHAT_ERROR_MESSAGES: Record<string, string> = {
-  disabled: 'Chat desativado no Lumen Desktop',
-  empty_message: 'Mensagem vazia',
-  message_too_long: 'Mensagem muito longa (máx. 4000 bytes)',
-  file_too_large: 'Arquivo muito grande (máx. 25 MB)',
-  invalid_file: 'Arquivo inválido',
-  file_save_error: 'Falha ao salvar o arquivo no desktop',
-  blocked_file_type: 'Tipo de arquivo bloqueado',
-  no_permission: 'Sem permissão para usar o chat',
-  missing_message_id: 'Mensagem inválida',
-  missing_emoji: 'Emoji inválido',
-  message_not_found: 'Mensagem não encontrada',
+  disabled: 'Chat is disabled in Lumen Desktop',
+  empty_message: 'Empty message',
+  message_too_long: 'Message too long (max 4000 bytes)',
+  file_too_large: 'File too large (max 25 MB)',
+  invalid_file: 'Invalid file',
+  file_save_error: 'Failed to save file on desktop',
+  blocked_file_type: 'Blocked file type',
+  no_permission: 'No permission to use chat',
+  missing_message_id: 'Invalid message',
+  missing_emoji: 'Invalid emoji',
+  message_not_found: 'Message not found',
 };
 
 const QUEUE_ERROR_MESSAGES: Record<string, string> = {
-  no_permission: 'Sem permissão para controlar a fila',
-  missing_url_or_media_id: 'Informe uma URL ou ID de mídia',
-  missing_id: 'Item da fila não encontrado',
-  missing_id_or_position: 'Posição inválida',
+  no_permission: 'No permission to control the queue',
+  missing_url_or_media_id: 'Provide a URL or media ID',
+  missing_id: 'Queue item not found',
+  missing_id_or_position: 'Invalid position',
 };
 
 function describeQueueError(reason: string): string {
-  return QUEUE_ERROR_MESSAGES[reason] || `Erro na fila: ${reason}`;
+  return QUEUE_ERROR_MESSAGES[reason] || `Queue error: ${reason}`;
 }
 
 function removeDeviceByEndpoint(host: string, port: number): void {
@@ -59,7 +59,13 @@ function removeDeviceByEndpoint(host: string, port: number): void {
 
 /**
  * Installs the global socket listeners once (mounted by the root route).
- * Keeps stores in sync with the Lumen Desktop server.
+ * Wires server events → store writes:
+ *   auth_ok/per-close/device events → useConnectionStore
+ *   player_sync/player_tick/queue_sync/permission_denied → usePlayerStore/useQueueStore via handleSyncEvents
+ *   presentation_sync → usePresentationStore
+ *   queue_op_fail/presentation_op_fail → toast
+ *   chat_* events → useChatStore + toast for errors
+ * Cleanup: all listeners removed on unmount via returned array of off-functions.
  */
 export function useLumenSocketBridge() {
   useEffect(() => {
@@ -126,7 +132,7 @@ export function useLumenSocketBridge() {
         store.setAuth(null);
         store.setConnected(false);
         store.setConnecting(false);
-        store.setError(`Autenticação falhou: ${payload.reason}`);
+        store.setError(`Authentication failed: ${payload.reason}`);
       })
     );
 
@@ -138,7 +144,7 @@ export function useLumenSocketBridge() {
         store.setAuth(null);
 
         if (payload.code === 4001) {
-          store.setError('Remote Access desativado no Lumen Desktop');
+          store.setError('Remote Access disabled in Lumen Desktop');
           return;
         }
 
@@ -147,10 +153,10 @@ export function useLumenSocketBridge() {
           localStorage.removeItem('lumen-access-token');
           store.setError(
             payload.code === 4003
-              ? 'Dispositivo não registrado no Lumen Desktop'
+              ? 'Device not registered in Lumen Desktop'
               : payload.code === 4004
-                ? 'Token inválido. Pareie novamente via QR Code.'
-                : 'Dispositivo desativado no Lumen Desktop'
+                ? 'Invalid token. Pair again via QR Code.'
+                : 'Device deactivated in Lumen Desktop'
           );
         }
       })
@@ -164,7 +170,7 @@ export function useLumenSocketBridge() {
           store.removePairedDevice(device.key);
         }
         localStorage.removeItem('lumen-access-token');
-        toast.error('Dispositivo desativado no Lumen Desktop');
+        toast.error('Device deactivated in Lumen Desktop');
       })
     );
 
@@ -201,7 +207,7 @@ export function useLumenSocketBridge() {
         usePlayerStore.getState().applyTick(payload);
       },
       (payload) => {
-        toast.error(`Permissão negada: ${payload.feature}`);
+        toast.error(`Permission denied: ${payload.feature}`);
       }
     );
     unregister.push(syncCleanup);
@@ -222,10 +228,10 @@ export function useLumenSocketBridge() {
       socket.on('presentation_op_fail', (payload: PresentationOpFail) => {
         toast.error(
           payload.reason === 'no_permission'
-            ? 'Sem permissão para controlar a apresentação'
+            ? 'No permission to control the presentation'
             : payload.reason === 'missing_index'
-              ? 'Slide inválido'
-              : `Erro na apresentação: ${payload.reason}`
+              ? 'Invalid slide'
+              : `Presentation error: ${payload.reason}`
         );
       })
     );
@@ -275,6 +281,16 @@ export function useLumenSocketBridge() {
   }, []);
 }
 
+/**
+ * React hook exposing connection state and imperative socket methods.
+ * Returns:
+ *   isConnected, isConnecting, auth, deviceInfo, error — from useConnectionStore
+ *   connect(host, port) → opens WebSocket, sends `auth` with stored token/deviceId
+ *   disconnect() → closes socket, clears connection state
+ *   send(event) → delegates to socket.send (drops if not OPEN)
+ *   forgetDevice() → sends `forget_device`
+ * Cleanup: no listeners registered here (handled by useLumenSocketBridge).
+ */
 export function useLumenSocket() {
   const isConnected = useConnectionStore((s) => s.isConnected);
   const isConnecting = useConnectionStore((s) => s.isConnecting);

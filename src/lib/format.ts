@@ -16,10 +16,10 @@ export function formatTime(seconds: number): string {
 export type PlaybackState = 'playing' | 'paused' | 'stopped' | 'buffering';
 
 const PLAYBACK_STATE_LABELS: Record<PlaybackState, string> = {
-  playing: 'Em reprodução',
-  paused: 'Pausado',
-  buffering: 'Carregando',
-  stopped: 'Parado',
+  playing: 'Playing',
+  paused: 'Paused',
+  buffering: 'Buffering',
+  stopped: 'Stopped',
 };
 
 export function formatPlaybackState(state: PlaybackState): string {
