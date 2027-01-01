@@ -42,7 +42,13 @@ function RootComponent() {
   return (
     <>
       <Outlet />
-      <Toaster position="bottom-center" richColors closeButton />
+      <Toaster
+        position="top-right"
+        richColors
+        closeButton
+        offset={{ top: 'calc(env(safe-area-inset-top, 0px) + 72px)', right: 16 }}
+        mobileOffset={{ top: 'calc(env(safe-area-inset-top, 0px) + 72px)', right: 12 }}
+      />
     </>
   );
 }
