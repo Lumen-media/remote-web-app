@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { Cable, LayoutDashboard, ListMusic, MonitorPlay, MonitorStop } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { ROUTES } from '@/lib/routes';
+import type { AppRoute } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 export type NavTab = 'hub' | 'presentation' | 'queue' | 'connection' | 'player';
@@ -8,14 +10,14 @@ export type NavTab = 'hub' | 'presentation' | 'queue' | 'connection' | 'player';
 const NAV_ITEMS: {
   tab: NavTab;
   label: string;
-  path: '/' | '/connect' | '/hub' | '/presentation' | '/queue' | '/player';
+  path: AppRoute;
   icon: typeof LayoutDashboard;
 }[] = [
-  { tab: 'hub', label: 'Hub', path: '/', icon: LayoutDashboard },
-  { tab: 'presentation', label: 'Apresentador', path: '/presentation', icon: MonitorPlay },
-  { tab: 'player', label: 'Player', path: '/player', icon: MonitorStop },
-  { tab: 'queue', label: 'Fila & Mídia', path: '/queue', icon: ListMusic },
-  { tab: 'connection', label: 'Conexão', path: '/connect', icon: Cable },
+  { tab: 'hub', label: 'Hub', path: ROUTES.hub, icon: LayoutDashboard },
+  { tab: 'presentation', label: 'Apresentador', path: ROUTES.presentation, icon: MonitorPlay },
+  { tab: 'player', label: 'Player', path: ROUTES.player, icon: MonitorStop },
+  { tab: 'queue', label: 'Fila & Mídia', path: ROUTES.queue, icon: ListMusic },
+  { tab: 'connection', label: 'Conexão', path: ROUTES.connect, icon: Cable },
 ];
 
 export function BottomNav({ active }: { active: NavTab }) {

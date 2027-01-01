@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { socket } from '@/api/lumen-socket';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
+import { ROUTES } from '@/lib/routes';
 import { useConnectionStore } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 import { ConnectAlerts } from './components/ConnectAlerts';
@@ -67,7 +68,7 @@ export function ConnectPage() {
             onOpenManual={openManualForm}
             onNetworkDiagnostics={flow.handleNetworkDiagnostics}
             onReconnect={flow.handleReconnect}
-            onOpenSettings={() => navigate({ to: '/settings' })}
+            onOpenSettings={() => navigate({ to: ROUTES.settings })}
           />
         }
       />

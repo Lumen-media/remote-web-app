@@ -7,6 +7,8 @@ import {
   Settings2,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { ROUTES } from '@/lib/routes';
+import type { AppRoute } from '@/lib/routes';
 import { usePlayerStore } from '@/stores/usePlayerStore';
 import { usePresentationStore } from '@/stores/usePresentationStore';
 import { useQueueStore } from '@/stores/useQueueStore';
@@ -16,7 +18,7 @@ export interface HubModuleItem {
   subtitle: string;
   icon: ComponentType<{ className?: string }>;
   color: string;
-  path: '/player' | '/presentation' | '/queue' | '/chat' | '/connect' | '/settings';
+  path: AppRoute;
 }
 
 export function useHubModules(): HubModuleItem[] {
@@ -30,42 +32,42 @@ export function useHubModules(): HubModuleItem[] {
       subtitle: currentMedia?.title || 'Nenhuma faixa sincronizada',
       icon: Music,
       color: 'text-lumen-primary',
-      path: '/player',
+      path: ROUTES.player,
     },
     {
       title: 'PPTX & Slides',
       subtitle: totalSlides > 0 ? `${totalSlides} slides carregados` : 'Nenhum deck carregado',
       icon: Presentation,
       color: 'text-lumen-primary-fixed-dim',
-      path: '/presentation',
+      path: ROUTES.presentation,
     },
     {
       title: 'Mídia & BGM',
       subtitle: items.length > 0 ? `${items.length} itens na fila` : 'Fila vazia',
       icon: Clapperboard,
       color: 'text-lumen-secondary',
-      path: '/queue',
+      path: ROUTES.queue,
     },
     {
       title: 'Chat & Interação',
       subtitle: 'Mensagens e reações',
       icon: MessageSquare,
       color: 'text-lumen-tertiary',
-      path: '/chat',
+      path: ROUTES.chat,
     },
     {
       title: 'Conexão & Pareamento',
       subtitle: 'Estações, QR Code e token',
       icon: Cable,
       color: 'text-lumen-primary-fixed',
-      path: '/connect',
+      path: ROUTES.connect,
     },
     {
       title: 'Ajustes do Dispositivo',
       subtitle: 'Nome do dispositivo',
       icon: Settings2,
       color: 'text-lumen-secondary-fixed',
-      path: '/settings',
+      path: ROUTES.settings,
     },
   ];
 }

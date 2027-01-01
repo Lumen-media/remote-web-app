@@ -3,6 +3,7 @@ import { LogOut, type LucideIcon, Minimize2, SkipBack, SkipForward } from 'lucid
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useLumenSocket } from '@/hooks/useLumenSocket';
+import { ROUTES } from '@/lib/routes';
 import { usePermission } from '@/stores/useConnectionStore';
 import { usePlayerStore } from '@/stores/usePlayerStore';
 import { usePresentationStore } from '@/stores/usePresentationStore';
@@ -158,8 +159,8 @@ export function usePresentationControls() {
     toast(isLocked ? 'Trava liberada' : 'Controles travados');
   };
 
-  const openSettings = () => navigate({ to: '/settings' });
-  const exitToHub = () => navigate({ to: '/hub' });
+  const openSettings = () => navigate({ to: ROUTES.settings });
+  const exitToHub = () => navigate({ to: ROUTES.hub });
 
   const quickKeys: QuickKey[] = [
     {

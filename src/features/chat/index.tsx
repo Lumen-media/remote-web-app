@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { Card } from '@/components/ui/card';
+import { ROUTES } from '@/lib/routes';
 import { ChatComposer } from './components/ChatComposer';
 import { ChatHeaderActions } from './components/ChatHeaderActions';
 import { ChatMessageItem } from './components/ChatMessageItem';
@@ -19,8 +20,8 @@ export function ChatPage() {
         connected={chat.isConnected}
         actions={
           <ChatHeaderActions
-            onBack={() => navigate({ to: '/hub' })}
-            onOpenSettings={() => navigate({ to: '/settings' })}
+            onBack={() => navigate({ to: ROUTES.hub })}
+            onOpenSettings={() => navigate({ to: ROUTES.settings })}
           />
         }
       />

@@ -4,6 +4,7 @@ import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { MiniPlayer } from '@/components/layout/MiniPlayer';
 import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/lib/routes';
 import { NowPlayingCard } from './components/NowPlayingCard';
 import { QueueHeaderActions } from './components/QueueHeaderActions';
 import { QueueLibraryCard } from './components/QueueLibraryCard';
@@ -44,7 +45,7 @@ export function QueuePage() {
             onShuffle={handleShuffle}
             onToggleAutoAdvance={toggleAutoAdvance}
             onClear={handleClear}
-            onOpenSettings={() => navigate({ to: '/settings' })}
+            onOpenSettings={() => navigate({ to: ROUTES.settings })}
           />
         }
       />

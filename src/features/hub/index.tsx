@@ -3,6 +3,7 @@ import { Image as ImageIcon, SkipBack, SkipForward, VideoOff } from 'lucide-reac
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { MiniPlayer } from '@/components/layout/MiniPlayer';
+import { ROUTES } from '@/lib/routes';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 import { usePlayerStore } from '@/stores/usePlayerStore';
 import { HubHeaderActions } from './components/HubHeaderActions';
@@ -72,7 +73,7 @@ export function HubPage() {
             onCustomize={notifyCustomizeUnavailable}
             onToggleLock={toggleLock}
             onSync={syncModules}
-            onOpenSettings={() => navigate({ to: '/settings' })}
+            onOpenSettings={() => navigate({ to: ROUTES.settings })}
           />
         }
       />
@@ -92,7 +93,7 @@ export function HubPage() {
             isBlackout={presentation.isBlackout}
             isWallpaper={presentation.isWallpaper}
             currentMediaTitle={currentMedia?.title ?? null}
-            onOpenPresentation={() => navigate({ to: '/presentation' })}
+            onOpenPresentation={() => navigate({ to: ROUTES.presentation })}
             onToggleBlackout={actions.toggleBlackout}
           />
 

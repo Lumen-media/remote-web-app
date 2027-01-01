@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
+import { ROUTES } from '@/lib/routes';
 import { DeviceIdentitySettingsCard } from './components/DeviceIdentitySettingsCard';
 import { PairedStationsCard } from './components/PairedStationsCard';
 import { SessionSettingsCard } from './components/SessionSettingsCard';
@@ -20,7 +21,7 @@ export function SettingsPage() {
         actions={
           <SettingsHeaderActions
             onBack={() => window.history.back()}
-            onOpenConnection={() => navigate({ to: '/connect' })}
+            onOpenConnection={() => navigate({ to: ROUTES.connect })}
           />
         }
       />

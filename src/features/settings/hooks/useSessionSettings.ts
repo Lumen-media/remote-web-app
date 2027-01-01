@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
 import { useLumenSocket } from '@/hooks/useLumenSocket';
+import { ROUTES } from '@/lib/routes';
 import { useConnectionStore } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
 
@@ -14,7 +15,7 @@ export function useSessionSettings() {
   const handleDisconnect = () => {
     disconnect();
     toast('Desconectado do Lumen Desktop');
-    navigate({ to: '/connect' });
+    navigate({ to: ROUTES.connect });
   };
 
   const handleForgetCurrent = () => {
@@ -29,7 +30,7 @@ export function useSessionSettings() {
     localStorage.removeItem('lumen-device-id');
     toast('Dispositivo esquecido no desktop');
     disconnect();
-    navigate({ to: '/connect' });
+    navigate({ to: ROUTES.connect });
   };
 
   const handleRemovePaired = (key: string) => {

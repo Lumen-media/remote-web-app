@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { useAppPreviewStream } from '@/hooks/useAppPreviewStream';
+import { ROUTES } from '@/lib/routes';
 import { LyricsCard } from './components/LyricsCard';
 import { NowPlayingCard } from './components/NowPlayingCard';
 import { PlayerHeaderActions } from './components/PlayerHeaderActions';
@@ -43,8 +44,8 @@ export function PlayerPage() {
         actions={
           <PlayerHeaderActions
             canPresentation={controls.canPresentation}
-            onBack={() => navigate({ to: '/hub' })}
-            onOpenSettings={() => navigate({ to: '/settings' })}
+            onBack={() => navigate({ to: ROUTES.hub })}
+            onOpenSettings={() => navigate({ to: ROUTES.settings })}
             onToggleScreen={controls.handleToggleScreen}
           />
         }

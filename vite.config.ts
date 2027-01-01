@@ -87,7 +87,6 @@ export default defineConfig({
       autoCodeSplitting: true,
       quoteStyle: 'single',
       semicolons: true,
-      useHash: true,
     }),
     react({
       jsxImportSource: 'react',
