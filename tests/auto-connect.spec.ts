@@ -166,7 +166,7 @@ test.describe('Auto-connect scenarios', () => {
       page,
     }) => {
       await seedStorage(page, TEST_PORT, true);
-      await page.goto('/');
+      await page.goto('/connect');
 
       await expect(page.locator('text=✅ Conectado ao Lumen!')).toBeVisible({ timeout: 15000 });
 
@@ -200,7 +200,7 @@ test.describe('Auto-connect scenarios', () => {
       page,
     }) => {
       await seedStorage(page, TEST_PORT, true);
-      await page.goto('/');
+      await page.goto('/connect');
 
       await expect(page.locator('text=Não foi possível reconectar automaticamente')).toBeVisible({
         timeout: 15000,
@@ -219,7 +219,7 @@ test.describe('Auto-connect scenarios', () => {
 
     test('shows amber error after retries and gives up', async ({ page }) => {
       await seedStorage(page, TEST_PORT, true);
-      await page.goto('/');
+      await page.goto('/connect');
 
       await expect(page.locator('text=Não foi possível reconectar automaticamente')).toBeVisible({
         timeout: 35000,
@@ -249,7 +249,7 @@ test.describe('Auto-connect scenarios', () => {
     test('first load and reload both auto-connect', async ({ page }) => {
       await seedStorage(page, TEST_PORT, true);
 
-      await page.goto('/');
+      await page.goto('/connect');
       await expect(page.locator('text=✅ Conectado ao Lumen!')).toBeVisible({ timeout: 15000 });
       expect(mockServer!.connections).toBe(1);
 
@@ -293,6 +293,7 @@ test.describe('Auto-connect scenarios', () => {
 
       // Navigate to the connection screen in-app: connection must be reused
       await page.getByRole('link', { name: 'Conexão' }).click();
+      await expect(page).toHaveURL(/\/connect$/);
       await expect(page.locator('text=✅ Conectado ao Lumen!')).toBeVisible({ timeout: 5000 });
 
       await page.waitForTimeout(2000);
