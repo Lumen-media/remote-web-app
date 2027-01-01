@@ -34,7 +34,7 @@ export function QueueItemRow({ item, index, onPlay, onRemove }: QueueItemRowProp
   };
 
   const kindLabel =
-    item.kind === 'trigger' ? item.showLabel || 'Gatilho' : item.type || item.kind || 'mídia';
+    item.kind === 'trigger' ? item.showLabel || 'Trigger' : item.type || item.kind || 'media';
 
   return (
     <div
@@ -46,8 +46,8 @@ export function QueueItemRow({ item, index, onPlay, onRemove }: QueueItemRowProp
       <button
         type="button"
         {...listeners}
-        aria-label="Arrastar para reordenar"
-        title="Arraste para reordenar"
+        aria-label="Drag to reorder"
+        title="Drag to reorder"
         className="flex shrink-0 cursor-grab touch-none items-center justify-center rounded p-0.5 text-lumen-outline select-none active:cursor-grabbing"
       >
         <GripVertical className="size-4" />
@@ -67,15 +67,14 @@ export function QueueItemRow({ item, index, onPlay, onRemove }: QueueItemRowProp
           </span>
           {item.isPlayed && (
             <span className="font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-outline">
-              Tocada
+              Played
             </span>
           )}
         </div>
         <h4 className="mt-0.5 truncate text-[14px] font-semibold leading-[20px] text-lumen-on-surface">
-          {item.media.title || item.showLabel || `Item ${String(index + 2).padStart(2, '0')}`}
-        </h4>
+          {item.media.title || item.showLabel || `Item ${String(index + 2).padStart(2, '0')}`}        </h4>
         <p className="truncate text-[12px] leading-4 text-lumen-on-surface-variant">
-          {item.media.artist || (item.kind === 'trigger' ? 'Gatilho' : `ID ${item.media.id}`)}
+          {item.media.artist || (item.kind === 'trigger' ? 'Trigger' : `ID ${item.media.id}`)}
         </p>
       </div>
       <Button
@@ -85,14 +84,14 @@ export function QueueItemRow({ item, index, onPlay, onRemove }: QueueItemRowProp
         className="h-9 shrink-0 gap-1 rounded-lg bg-lumen-surface-container-high px-3 font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lumen-primary-fixed-dim hover:bg-lumen-primary-container hover:text-lumen-on-primary disabled:opacity-40"
       >
         <Play className="size-4" />
-        Tocar
+        Play
       </Button>
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        title="Remover da fila"
-        aria-label="Remover da fila"
+        title="Remove from queue"
+        aria-label="Remove from queue"
         onClick={onRemove}
         className="h-8 w-8 shrink-0 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-error-container hover:text-lumen-error disabled:opacity-40"
       >

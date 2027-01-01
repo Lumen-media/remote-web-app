@@ -19,9 +19,9 @@ export function PresentationHeaderActions({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Saídas de projeção"
-        title="Saídas de projeção"
-        onClick={() => toast('Saída ativa: Telão central')}
+        aria-label="Projection outputs"
+        title="Projection outputs"
+        onClick={() => toast('Active output: Center screen')}
         className="h-9 w-9 rounded-lg border border-lumen-outline-variant/20 bg-lumen-surface-container text-lumen-on-surface-variant hover:bg-lumen-surface-container-high hover:text-lumen-primary"
       >
         <Tv className="size-[18px]" />
@@ -30,8 +30,8 @@ export function PresentationHeaderActions({
         type="button"
         variant="ghost"
         size="icon"
-        aria-label="Trava de operador"
-        title="Trava de segurança"
+        aria-label="Operator lock"
+        title="Security lock"
         onClick={onToggleLock}
         className={`h-9 w-9 rounded-lg border border-lumen-outline-variant/20 bg-lumen-surface-container hover:bg-lumen-surface-container-high ${
           isLocked

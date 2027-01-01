@@ -18,22 +18,22 @@ export function HubHeaderActions({
 }: HubHeaderActionsProps) {
   return (
     <>
-      <HeaderIconButton label="Personalizar módulos" tone="muted" onClick={onCustomize}>
+      <HeaderIconButton label="Customize modules" tone="muted" onClick={onCustomize}>
         <SlidersHorizontal className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Trava master de operação"
+        label="Master operation lock"
         tone="muted"
         onClick={onToggleLock}
         className={locked ? 'text-lumen-error hover:text-lumen-error' : undefined}
       >
         <ShieldCheck className="size-[18px]" />
       </HeaderIconButton>
-      <HeaderIconButton label="Sincronizar módulos" tone="muted" onClick={onSync}>
+      <HeaderIconButton label="Sync modules" tone="muted" onClick={onSync}>
         <RefreshCw className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Configurações do dispositivo"
+        label="Device settings"
         tone="primary"
         onClick={onOpenSettings}
       >

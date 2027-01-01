@@ -31,7 +31,7 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
       <div className="pointer-events-auto flex flex-col gap-1.5 rounded-xl border border-lumen-outline-variant/30 bg-lumen-surface-container-lowest/90 p-2.5 shadow-[var(--app-shadow-floating)] backdrop-blur-xl">
         <div
           role="progressbar"
-          aria-label="Progresso da mídia"
+          aria-label="Media progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progress)}
@@ -49,10 +49,10 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
             </div>
             <div className="flex min-w-0 flex-col">
               <span className="truncate font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-primary">
-                {currentMedia?.title || 'Nenhuma mídia ativa'}
+                {currentMedia?.title || 'No active media'}
               </span>
               <span className="truncate text-[12px] leading-4 text-lumen-on-surface-variant">
-                {currentMedia?.artist || 'Aguardando sincronização'}
+                {currentMedia?.artist || 'Waiting for sync'}
               </span>
             </div>
           </div>
@@ -61,7 +61,7 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
               type="button"
               variant="ghost"
               size="icon"
-              aria-label={isPlaying ? 'Pausar' : 'Reproduzir'}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
               onClick={() => {
                 onSend({ event: 'play_pause' });
                 togglePlayPause();
@@ -74,7 +74,7 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
               type="button"
               variant="ghost"
               size="icon"
-              aria-label="Próxima faixa"
+              aria-label="Next track"
               onClick={() => onSend({ event: 'next' })}
               className="tap-44 h-10 w-10 rounded-lg text-lumen-on-surface-variant hover:bg-lumen-surface-container-high hover:text-lumen-on-surface"
             >
@@ -84,7 +84,7 @@ export function MiniPlayer({ onSend }: { onSend: (event: ClientEvent) => void })
               type="button"
               variant="ghost"
               size="icon"
-              aria-label={isMuted ? 'Ativar som' : 'Silenciar'}
+              aria-label={isMuted ? 'Unmute' : 'Mute'}
               onClick={() => {
                 onSend({ event: 'mute' });
                 toggleMute();

@@ -17,8 +17,8 @@ export interface QuickKey {
   danger: boolean;
 }
 
-const PRESENTATION_DENIED = 'Sem permissão para controlar a apresentação';
-const PLAYER_DENIED = 'Sem permissão para controlar o player';
+const PRESENTATION_DENIED = 'No permission to control the presentation';
+const PLAYER_DENIED = 'No permission to control the player';
 
 /**
  * State, permissions and socket actions for the presenter ("Apresentador") screen.
@@ -96,7 +96,7 @@ export function usePresentationControls() {
     const nextValue = !isBlackout;
     send({ event: 'blackout', on: nextValue });
     setBlackout(nextValue);
-    toast(nextValue ? 'Blackout ativado' : 'Projeção restaurada');
+    toast(nextValue ? 'Blackout enabled' : 'Projection restored');
   };
 
   const handleHome = () => {
@@ -156,7 +156,7 @@ export function usePresentationControls() {
 
   const toggleLock = () => {
     setIsLocked((value) => !value);
-    toast(isLocked ? 'Trava liberada' : 'Controles travados');
+    toast(isLocked ? 'Lock released' : 'Controls locked');
   };
 
   const openSettings = () => navigate({ to: ROUTES.settings });
@@ -165,7 +165,7 @@ export function usePresentationControls() {
   const quickKeys: QuickKey[] = [
     {
       label: 'ESC',
-      ariaLabel: 'Apagar tela (blackout)',
+      ariaLabel: 'Blackout screen',
       icon: Minimize2,
       onClick: toggleBlackout,
       active: isBlackout,
@@ -173,7 +173,7 @@ export function usePresentationControls() {
     },
     {
       label: 'EXIT',
-      ariaLabel: 'Sair do controle de apresentação',
+      ariaLabel: 'Exit presentation control',
       icon: LogOut,
       onClick: exitToHub,
       active: false,
@@ -181,7 +181,7 @@ export function usePresentationControls() {
     },
     {
       label: 'HOME',
-      ariaLabel: 'Primeiro slide',
+      ariaLabel: 'First slide',
       icon: SkipBack,
       onClick: handleHome,
       active: false,
@@ -189,7 +189,7 @@ export function usePresentationControls() {
     },
     {
       label: 'END',
-      ariaLabel: 'Último slide',
+      ariaLabel: 'Last slide',
       icon: SkipForward,
       onClick: handleEnd,
       active: false,

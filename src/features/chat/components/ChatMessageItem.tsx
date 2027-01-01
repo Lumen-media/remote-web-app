@@ -54,13 +54,13 @@ export function ChatMessageItem({
   return (
     <div className={`flex flex-col gap-1 ${isOwn ? 'items-end' : 'items-start'}`}>
       <span className="px-1 font-display text-[10px] font-semibold uppercase tracking-[0.06em] text-lumen-outline">
-        {isOwn ? 'Você' : message.sender_name}
+        {isOwn ? 'You' : message.sender_name}
         {isOperator ? ' • Desktop' : ''} • {formatChatTime(message.ts)}
       </span>
       <div
         role="button"
         tabIndex={0}
-        aria-label="Ações da mensagem"
+        aria-label="Message actions"
         className={`max-w-[85%] cursor-pointer rounded-2xl border p-2.5 shadow-sm transition-colors ${bubbleClassName}`}
         onClick={onToggleActive}
         onKeyDown={(e) => {
@@ -73,10 +73,10 @@ export function ChatMessageItem({
         {message.reply_to && (
           <div className="mb-1.5 rounded-lg border-l-2 border-lumen-primary/50 bg-lumen-surface-container-lowest/70 px-2 py-1">
             <span className="block font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-primary">
-              {message.reply_to.sender_name || 'Mensagem'}
+              {message.reply_to.sender_name || 'Message'}
             </span>
             <span className="line-clamp-2 text-[12px] leading-4 text-lumen-on-surface-variant">
-              {message.reply_to.text || message.reply_to.file?.file_name || 'Anexo'}
+              {message.reply_to.text || message.reply_to.file?.file_name || 'Attachment'}
             </span>
           </div>
         )}
@@ -111,8 +111,8 @@ export function ChatMessageItem({
                     download={message.file.file_name}
                   />
                 }
-                aria-label={`Baixar ${message.file.file_name}`}
-                title="Baixar arquivo"
+                aria-label={`Download ${message.file.file_name}`}
+                title="Download file"
                 className="h-8 w-8 shrink-0 rounded-lg bg-lumen-surface-container-high text-lumen-primary hover:bg-lumen-surface-container-highest"
               >
                 <Download className="size-4" />
@@ -151,8 +151,8 @@ export function ChatMessageItem({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label="Responder"
-            title="Responder"
+            aria-label="Reply"
+            title="Reply"
             onClick={() => onReply(message)}
             className="h-7 w-7 rounded-full text-lumen-on-surface-variant hover:bg-lumen-surface-container-high hover:text-lumen-primary"
           >
@@ -174,8 +174,8 @@ export function ChatMessageItem({
               type="button"
               variant="ghost"
               size="icon"
-              aria-label="Excluir mensagem"
-              title="Excluir mensagem"
+              aria-label="Delete message"
+              title="Delete message"
               onClick={() => onDelete?.(message.id)}
               className="h-7 w-7 rounded-full text-lumen-on-surface-variant hover:bg-lumen-error-container hover:text-lumen-error"
             >

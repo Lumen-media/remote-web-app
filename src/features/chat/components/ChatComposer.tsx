@@ -41,8 +41,8 @@ export function ChatComposer({
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="Anexar arquivo"
-          title="Anexar arquivo"
+          aria-label="Attach file"
+          title="Attach file"
           disabled={isSendingFile}
           onClick={onAttachClick}
           className="h-10 w-10 shrink-0 rounded-lg bg-lumen-surface-container-high text-lumen-secondary hover:bg-lumen-surface-container-highest hover:text-lumen-primary disabled:opacity-50"
@@ -60,15 +60,15 @@ export function ChatComposer({
             }
           }}
           rows={1}
-          placeholder={hasReply ? 'Responder...' : 'Mensagem...'}
+          placeholder={hasReply ? 'Reply...' : 'Message...'}
           className={`max-h-28 min-h-[40px] flex-1 resize-none rounded-xl border-lumen-outline-variant/30 bg-lumen-surface-container-low py-2 ${isNearLimit ? 'border-lumen-error' : ''}` }
         />
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          aria-label="Enviar mensagem"
-          title="Enviar"
+          aria-label="Send message"
+          title="Send"
           disabled={!text.trim() || isSendingFile || remaining <= 0}
           onClick={onSend}
           className="h-10 w-10 shrink-0 rounded-lg bg-lumen-primary-container text-lumen-on-primary hover:bg-lumen-primary-fixed-dim disabled:opacity-50"
@@ -76,7 +76,7 @@ export function ChatComposer({
           <Send className="size-[18px]" />
         </Button>
         <span className={`absolute right-2 bottom-2 text-[10px] ${charClassName(remaining)}`}>
-          {remaining} {remaining === 1 ? 'caractere' : 'caracteres'} restantes
+          {remaining} {remaining === 1 ? 'character' : 'characters'} remaining
         </span>
       </div>
     </div>

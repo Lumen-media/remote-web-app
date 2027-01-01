@@ -28,17 +28,17 @@ export function PairedDevicesSection({
         <div className="flex items-center gap-2">
           <Monitor size={16} className="text-lumen-outline" />
           <span className="font-display text-[13px] font-bold uppercase leading-4 tracking-[0.08em] text-lumen-outline">
-            Dispositivos & Estações Pareadas
+            Devices & Paired Stations
           </span>
         </div>
         <span className="whitespace-nowrap rounded-full bg-lumen-surface-container-highest px-2 py-0.5 text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-primary-fixed-dim">
-          {pairedDevices.length} {pairedDevices.length === 1 ? 'ESTAÇÃO' : 'ESTAÇÕES'}
+          {pairedDevices.length} {pairedDevices.length === 1 ? 'STATION' : 'STATIONS'}
         </span>
       </div>
 
       {pairedDevices.length === 0 && (
         <Card className="rounded-xl border border-dashed border-lumen-outline-variant/40 bg-transparent px-3 py-4 text-center text-[12px] leading-[18px] text-lumen-outline shadow-none">
-          Nenhuma estação pareada. Escaneie o QR Code do Lumen Desktop para começar.
+          No paired stations. Scan the QR Code on Lumen Desktop to get started.
         </Card>
       )}
 
@@ -95,15 +95,15 @@ export function PairedDevicesSection({
                   disabled={connecting}
                   className="h-8 rounded-lg bg-lumen-surface-container-highest px-2.5 font-display text-[11px] font-bold uppercase leading-[14px] text-lumen-primary-fixed hover:bg-lumen-secondary-container hover:text-lumen-primary-fixed disabled:opacity-50"
                 >
-                  Alternar
+                  Alternate
                 </Button>
               )}
               <Button
                 type="button"
                 variant="ghost"
                 size="icon"
-                title="Esquecer dispositivo"
-                aria-label={`Esquecer ${device.nickname || device.desktopName}`}
+                title="Forget device"
+                aria-label={`Forget ${device.nickname || device.desktopName}`}
                 onClick={() => onRemoveDevice(device.key)}
                 className="h-8 w-8 rounded-lg bg-lumen-surface-container-highest text-lumen-outline hover:bg-lumen-error-container hover:text-lumen-error"
               >

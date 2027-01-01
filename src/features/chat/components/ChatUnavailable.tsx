@@ -9,8 +9,8 @@ export function ChatUnavailable({ isConnected }: { isConnected: boolean }) {
         <h2 className="text-[16px] font-semibold text-lumen-on-surface">Chat</h2>
         <p className="text-[13px] leading-[18px] text-lumen-on-surface-variant">
           {!isConnected
-            ? 'Conecte-se ao Lumen Desktop para usar o chat.'
-            : 'Seu dispositivo não tem permissão de chat no Lumen Desktop.'}
+            ? 'Connect to Lumen Desktop to use the chat.'
+            : 'Your device does not have chat permission on Lumen Desktop.'}
         </p>
       </Card>
     </div>

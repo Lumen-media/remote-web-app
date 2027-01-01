@@ -29,7 +29,7 @@ function getNetworkLabel(): string {
   ).connection;
   return connectionInfo?.type && connectionInfo.type !== 'unknown'
     ? connectionInfo.type
-    : connectionInfo?.effectiveType || 'Rede local';
+    : connectionInfo?.effectiveType || 'Local network';
 }
 
 export function useConnectFlow({
@@ -49,7 +49,6 @@ export function useConnectFlow({
   const handleConnect = async () => {
     if (!ipInput.trim() || !tokenInput.trim()) return;
 
-    // Cancel any ongoing auto-connect when starting manual connection
     cancelAutoConnect();
 
     setConnecting(true);
@@ -68,7 +67,6 @@ export function useConnectFlow({
           return;
         }
       } catch {
-        // Permission API not available, continue anyway
       }
     }
 
@@ -105,7 +103,6 @@ export function useConnectFlow({
   };
 
   const connectPairedDevice = (device: { host: string; port: number; accessToken: string }) => {
-    // Cancel any ongoing auto-connect when connecting a paired device
     cancelAutoConnect();
 
     const { deviceId } = getOrCreateDeviceIdentity();
@@ -131,7 +128,7 @@ export function useConnectFlow({
     const currentKey = connected && socket.host ? `${socket.host}:${socket.port}` : null;
     const target = sorted.find((d) => d.key === currentKey) || sorted[0];
     if (!target) {
-      toast('Nenhum dispositivo pareado para reconectar');
+      toast('No paired device to reconnect');
       return;
     }
     connectPairedDevice(target);
@@ -139,12 +136,12 @@ export function useConnectFlow({
 
   const handleDisconnect = () => {
     disconnect();
-    toast('Desconectado do Lumen');
+    toast('Disconnected from Lumen');
   };
 
   const handleNetworkDiagnostics = async () => {
     const state = await checkLocalNetworkPermission();
-    const msg = `Rede local: ${state === 'granted' ? 'permitida' : state === 'prompt' ? 'aguardando permissão' : 'negada'}`;
+    const msg = `Local network: ${state === 'granted' ? 'granted' : state === 'prompt' ? 'awaiting permission' : 'denied'}`;
     toast(msg);
   };
 
@@ -162,9 +159,9 @@ export function useConnectFlow({
     if (!hostPort) return;
     try {
       await navigator.clipboard.writeText(hostPort);
-      toast('IP copiado');
+      toast('IP copied');
     } catch {
-      toast('Não foi possível copiar');
+      toast('Could not copy');
     }
   };
 

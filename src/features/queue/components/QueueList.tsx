@@ -16,7 +16,7 @@ export function QueueList({ items, onPlay, onRemove, onReorder }: QueueListProps
     return (
       <div className="flex flex-col gap-1.5">
         <Card className="rounded-xl border border-dashed border-lumen-outline-variant/40 bg-transparent px-3 py-4 text-center text-[12px] leading-[18px] text-lumen-outline shadow-none">
-          Fila vazia. Adicione mídias pelo Lumen Desktop ou pela aba Biblioteca.
+          Queue is empty. Add media via Lumen Desktop or from the Library tab.
         </Card>
       </div>
     );

@@ -37,10 +37,10 @@ const NAV_ITEMS: {
   icon: typeof LayoutDashboard;
 }[] = [
   { tab: 'hub', label: 'Hub', path: ROUTES.hub, icon: LayoutDashboard },
-  { tab: 'presentation', label: 'Apresentador', path: ROUTES.presentation, icon: MonitorPlay },
+  { tab: 'presentation', label: 'Presenter', path: ROUTES.presentation, icon: MonitorPlay },
   { tab: 'player', label: 'Player', path: ROUTES.player, icon: MonitorStop },
-  { tab: 'queue', label: 'Fila & Mídia', path: ROUTES.queue, icon: ListMusic },
-  { tab: 'connection', label: 'Conexão', path: ROUTES.connect, icon: Cable },
+  { tab: 'queue', label: 'Queue & Media', path: ROUTES.queue, icon: ListMusic },
+  { tab: 'connection', label: 'Connection', path: ROUTES.connect, icon: Cable },
 ];
 
 export function BottomNav() {
@@ -49,7 +49,7 @@ export function BottomNav() {
 
   return (
     <nav
-      aria-label="Navegação principal"
+      aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-lumen-outline-variant/30 bg-lumen-surface-container-lowest/90 pb-[env(safe-area-inset-bottom,0px)] shadow-2xl backdrop-blur-xl"
     >
       <div className="relative flex h-[var(--app-nav-h)] items-center justify-around px-[var(--app-page-x)]">

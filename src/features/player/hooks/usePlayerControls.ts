@@ -29,7 +29,7 @@ export function usePlayerControls() {
 
   const requirePlayer = () => {
     if (!canPlayer) {
-      toast.error('Sem permissão para controlar o player');
+      toast.error('No permission to control the player');
       return false;
     }
     return true;
@@ -72,7 +72,7 @@ export function usePlayerControls() {
     const nextValue = !isLoop;
     send({ event: 'set_loop', value: nextValue ? 1 : 0 });
     setLoop(nextValue);
-    toast(nextValue ? 'Loop ativado' : 'Loop desativado');
+    toast(nextValue ? 'Loop enabled' : 'Loop disabled');
   };
 
   const handleMute = () => {
@@ -92,7 +92,7 @@ export function usePlayerControls() {
 
   const handleToggleScreen = () => {
     if (!canPresentation) {
-      toast.error('Sem permissão para controlar a tela de apresentação');
+      toast.error('No permission to control the presentation screen');
       return;
     }
     send({ event: 'toggle_screen' });

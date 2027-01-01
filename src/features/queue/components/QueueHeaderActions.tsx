@@ -18,11 +18,11 @@ export function QueueHeaderActions({
 }: QueueHeaderActionsProps) {
   return (
     <>
-      <HeaderIconButton label="Reordenar fila" tone="muted" onClick={onShuffle}>
+      <HeaderIconButton label="Reorder queue" tone="muted" onClick={onShuffle}>
         <ArrowUpDown className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Reprodução contínua"
+        label="Continuous playback"
         tone="muted"
         onClick={onToggleAutoAdvance}
         className={isAutoAdvance ? 'text-lumen-primary hover:text-lumen-primary' : undefined}
@@ -30,14 +30,14 @@ export function QueueHeaderActions({
         <ListPlus className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Limpar fila"
+        label="Clear queue"
         tone="muted"
         onClick={onClear}
         className="hover:text-lumen-error"
       >
         <ListX className="size-[18px]" />
       </HeaderIconButton>
-      <HeaderIconButton label="Configurações do dispositivo" tone="primary" onClick={onOpenSettings}>
+      <HeaderIconButton label="Device settings" tone="primary" onClick={onOpenSettings}>
         <User className="size-[18px]" />
       </HeaderIconButton>
     </>

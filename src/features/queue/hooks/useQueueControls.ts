@@ -22,7 +22,7 @@ export function useQueueControls() {
 
   const requirePlayer = () => {
     if (!canPlayer) {
-      toast.error('Sem permissão para controlar a fila/player');
+      toast.error('No permission to control the queue/player');
       return false;
     }
     return true;
@@ -33,14 +33,14 @@ export function useQueueControls() {
     const nextValue = !isAutoAdvance;
     usePlayerStore.getState().setAutoAdvance(nextValue);
     send({ event: 'set_auto_advance', value: nextValue ? 1 : 0 });
-    toast(nextValue ? 'Auto-avanço ativado' : 'Auto-avanço desligado');
+    toast(nextValue ? 'Auto-advance enabled' : 'Auto-advance disabled');
   };
 
   const handleShuffle = () => {
     if (!requirePlayer()) return;
     const currentItems = useQueueStore.getState().items;
     if (currentItems.length < 2) {
-      toast('Nada para embaralhar');
+      toast('Nothing to shuffle');
       return;
     }
 
@@ -54,14 +54,14 @@ export function useQueueControls() {
     shuffled.forEach((item, index) => {
       send({ event: 'queue_move', id: idForEvent(item.id), position: index });
     });
-    toast('Fila embaralhada');
+    toast('Queue shuffled');
   };
 
   const handleClear = () => {
     if (!requirePlayer()) return;
     send({ event: 'queue_clear' });
     clear();
-    toast('Fila limpa');
+    toast('Queue cleared');
   };
 
   const handleJump = (item: QueueItem) => {
@@ -100,7 +100,7 @@ export function useQueueControls() {
     } else {
       send({ event: 'queue_add', url: value });
     }
-    toast('Item enviado para a fila');
+    toast('Item sent to queue');
     setMediaInput('');
     setTab('queue');
   };
@@ -110,11 +110,11 @@ export function useQueueControls() {
     const value = mediaInput.trim();
     if (!value) return;
     if (/^\d+$/.test(value)) {
-      toast('Use "+ Fila" para adicionar por ID');
+      toast('Use "+ Queue" to add by ID');
       return;
     }
     send({ event: 'load_url', url: value });
-    toast('Carregando mídia');
+    toast('Loading media');
     setMediaInput('');
   };
 

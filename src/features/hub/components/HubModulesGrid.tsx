@@ -12,10 +12,10 @@ export function HubModulesGrid({ modules, onOpenModule }: HubModulesGridProps) {
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between px-1">
         <h3 className="text-[16px] font-semibold leading-[22px] text-lumen-on-surface">
-          Módulos do Sistema
+          System Modules
         </h3>
         <span className="font-display text-[13px] font-bold tracking-[0.08em] text-lumen-primary-fixed-dim">
-          {modules.length} disponíveis
+          {modules.length} available
         </span>
       </div>
       <div className="grid grid-cols-1 gap-1.5">
@@ -47,7 +47,7 @@ export function HubModulesGrid({ modules, onOpenModule }: HubModulesGridProps) {
                 onClick={() => onOpenModule(module.path)}
                 className="h-10 shrink-0 rounded-lg bg-lumen-surface-container-highest px-3 font-display text-[13px] font-bold tracking-[0.08em] text-lumen-on-surface hover:text-lumen-primary"
               >
-                Abrir
+                Open
               </Button>
             </Card>
           );

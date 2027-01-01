@@ -30,7 +30,7 @@ export function PlayerPage() {
       return;
     }
     if (!controls.canStream) {
-      toast.error('Sem permissão de streaming');
+      toast.error('No streaming permission');
       return;
     }
     startStream();

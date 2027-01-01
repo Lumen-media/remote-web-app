@@ -29,10 +29,10 @@ export function DeviceIdentityCard({
     <Card className="flex flex-col space-y-2 rounded-xl border border-lumen-outline-variant/30 bg-lumen-surface-container p-3.5 text-lumen-on-surface shadow-xl">
       <div className="flex items-center justify-between">
         <span className="font-display text-[13px] font-bold uppercase leading-4 tracking-[0.08em] text-lumen-outline">
-          Identificação no Sistema
+          System Identification
         </span>
         <span className="rounded-full bg-lumen-primary-container/20 px-2 py-0.5 text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-primary-fixed-dim">
-          CLIENTE ATIVO
+          ACTIVE CLIENT
         </span>
       </div>
       <div className="flex items-center gap-2 rounded-lg bg-lumen-surface-container-lowest p-2.5">
@@ -42,7 +42,7 @@ export function DeviceIdentityCard({
         <Input
           value={deviceName}
           onChange={(e) => onDeviceNameChange(e.target.value)}
-          placeholder="Nome do dispositivo"
+          placeholder="Device name"
           className="flex-1 border-0 bg-lumen-surface-container-low text-[14px] font-bold text-lumen-on-surface shadow-none focus-visible:ring-0"
         />
       </div>

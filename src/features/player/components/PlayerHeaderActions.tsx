@@ -16,14 +16,14 @@ export function PlayerHeaderActions({
 }: PlayerHeaderActionsProps) {
   return (
     <>
-      <HeaderIconButton label="Voltar ao Hub" onClick={onBack}>
+      <HeaderIconButton label="Back to Hub" onClick={onBack}>
         <ArrowLeft className="size-[18px]" />
       </HeaderIconButton>
-      <HeaderIconButton label="Configurações do dispositivo" tone="primary" onClick={onOpenSettings}>
+      <HeaderIconButton label="Device settings" tone="primary" onClick={onOpenSettings}>
         <User className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Alternar tela cheia"
+        label="Toggle full screen"
         disabled={!canPresentation}
         onClick={onToggleScreen}
         className="disabled:opacity-40"

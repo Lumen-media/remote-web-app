@@ -33,7 +33,7 @@ export function HubPage() {
     (a, b) => (b.lastConnectedAt || 0) - (a.lastConnectedAt || 0)
   )[0];
   const desktopName = lastDevice?.desktopName || 'Lumen Desktop';
-  const hostPort = lastDevice ? `${lastDevice.host}:${lastDevice.port}` : 'Sem estação pareada';
+  const hostPort = lastDevice ? `${lastDevice.host}:${lastDevice.port}` : 'No paired station';
 
   const triggers: HubTrigger[] = [
     {
@@ -49,13 +49,13 @@ export function HubPage() {
       onClick: actions.toggleWallpaper,
     },
     {
-      label: 'Anterior',
+      label: 'Previous',
       icon: SkipBack,
       color: 'text-lumen-primary-fixed',
       onClick: actions.handlePrevSlide,
     },
     {
-      label: 'Próximo',
+      label: 'Next',
       icon: SkipForward,
       color: 'text-lumen-primary-fixed-dim',
       onClick: actions.handleNextSlide,

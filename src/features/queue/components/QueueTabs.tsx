@@ -26,7 +26,7 @@ export function QueueTabs({ tab, itemCount, onChange }: QueueTabsProps) {
         className={tabClassName(tab === 'queue')}
       >
         <ListMusic className="size-[18px]" />
-        Fila
+        Queue
         <span className="rounded-full bg-lumen-primary-container px-1.5 py-0.5 font-display text-[10px] font-bold text-lumen-on-primary-fixed">
           {itemCount}
         </span>
@@ -38,7 +38,7 @@ export function QueueTabs({ tab, itemCount, onChange }: QueueTabsProps) {
         className={tabClassName(tab === 'library')}
       >
         <AudioLines className="size-[18px]" />
-        Biblioteca
+        Library
       </Button>
     </div>
   );

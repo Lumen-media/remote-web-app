@@ -36,17 +36,17 @@ export function ConnectionStatusCard({
             className={`h-2.5 w-2.5 rounded-full ${connected ? 'animate-pulse bg-lumen-primary-container shadow-[0_0_8px_rgba(0,211,242,0.8)]' : 'bg-lumen-outline'}`}
           />
           <span className="font-display text-[13px] font-bold uppercase leading-4 tracking-[0.08em] text-lumen-primary-fixed-dim">
-            {connected ? 'Conectado ao Lumen Desktop' : 'Desconectado'}
+            {connected ? 'Connected to Lumen Desktop' : 'Disconnected'}
           </span>
         </div>
         <span className="rounded bg-lumen-surface-container-highest px-2 py-0.5 text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-primary-fixed">
-          {connected ? 'ESTÁVEL' : autoConnectStatus === 'connecting' ? 'CONECTANDO' : 'OFFLINE'}
+          {connected ? 'STABLE' : autoConnectStatus === 'connecting' ? 'CONNECTING' : 'OFFLINE'}
         </span>
       </div>
 
       {connected && (
         <p className="text-[13px] font-semibold leading-[18px] text-lumen-primary-fixed-dim">
-          ✅ Conectado ao Lumen!
+          ✅ Connected to Lumen!
         </p>
       )}
 
@@ -54,7 +54,7 @@ export function ConnectionStatusCard({
       <div className="grid grid-cols-2 gap-2">
         <div className="flex flex-col justify-between rounded-lg bg-lumen-surface-container-lowest p-2.5">
           <span className="text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-outline">
-            HOST / IP LOCAL
+            HOST / LOCAL IP
           </span>
           <div className="mt-1 flex items-center justify-between gap-1">
             <span className="truncate font-display text-[13px] font-bold leading-4 tracking-[0.08em] text-lumen-on-surface">
@@ -65,8 +65,8 @@ export function ConnectionStatusCard({
                 type="button"
                 variant="ghost"
                 size="icon"
-                title="Copiar IP"
-                aria-label="Copiar IP"
+                title="Copy IP"
+                aria-label="Copy IP"
                 onClick={onCopyHost}
                 className="h-6 w-6 rounded text-lumen-outline hover:bg-lumen-surface-container-high hover:text-lumen-primary"
               >
@@ -78,7 +78,7 @@ export function ConnectionStatusCard({
 
         <div className="flex flex-col justify-between rounded-lg bg-lumen-surface-container-lowest p-2.5">
           <span className="text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-outline">
-            LATÊNCIA
+            LATENCY
           </span>
           <div className="mt-1 flex items-center gap-1.5">
             <Activity size={16} className="text-lumen-primary-container" />
@@ -90,7 +90,7 @@ export function ConnectionStatusCard({
 
         <div className="flex flex-col justify-between rounded-lg bg-lumen-surface-container-lowest p-2.5">
           <span className="text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-outline">
-            PROTOCOLO
+            PROTOCOL
           </span>
           <div className="mt-1 flex items-center gap-1.5">
             <Lock size={16} className="text-lumen-secondary" />
@@ -102,7 +102,7 @@ export function ConnectionStatusCard({
 
         <div className="flex flex-col justify-between rounded-lg bg-lumen-surface-container-lowest p-2.5">
           <span className="text-[10px] font-bold leading-3 tracking-[0.06em] text-lumen-outline">
-            TOPOLOGIA DE REDE
+            NETWORK TOPOLOGY
           </span>
           <div className="mt-1 flex items-center gap-1.5">
             <Wifi size={16} className="text-lumen-tertiary" />
@@ -122,7 +122,7 @@ export function ConnectionStatusCard({
           disabled={connecting || autoConnectStatus === 'connecting' || pairedDevicesCount === 0}
           className="h-11 gap-1.5 rounded-lg bg-lumen-surface-container-highest font-display text-[11px] font-semibold uppercase leading-[14px] tracking-[0.1em] text-lumen-on-surface hover:bg-lumen-secondary-container active:scale-[0.98] disabled:opacity-50"
         >
-          <RefreshCw className="size-[18px]" /> Reconectar
+          <RefreshCw className="size-[18px]" /> Reconnect
         </Button>
         <Button
           type="button"
@@ -131,7 +131,7 @@ export function ConnectionStatusCard({
           disabled={!connected}
           className="h-11 gap-1.5 rounded-lg bg-lumen-surface-container-highest font-display text-[11px] font-semibold uppercase leading-[14px] tracking-[0.1em] text-lumen-error hover:bg-lumen-error-container hover:text-lumen-error active:scale-[0.98] disabled:opacity-50"
         >
-          <Link2Off className="size-[18px]" /> Desconectar
+          <Link2Off className="size-[18px]" /> Disconnect
         </Button>
       </div>
     </Card>

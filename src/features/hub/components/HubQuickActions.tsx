@@ -18,10 +18,10 @@ export function HubQuickActions({ isConnected, triggers }: HubQuickActionsProps)
     <section className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between px-1">
         <span className="font-display text-[10px] font-bold uppercase tracking-wider text-lumen-outline">
-          Gatilhos Rápidos de Mesa
+          Quick Desk Triggers
         </span>
         <span className="font-display text-[10px] font-bold tracking-[0.06em] text-lumen-primary-fixed-dim">
-          {isConnected ? 'Sincronizado' : 'Offline'}
+          {isConnected ? 'Synced' : 'Offline'}
         </span>
       </div>
       <div className="grid grid-cols-4 gap-1.5">

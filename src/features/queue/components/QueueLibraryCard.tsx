@@ -26,7 +26,7 @@ export function QueueLibraryCard({
           htmlFor="media-url"
           className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-lumen-outline"
         >
-          URL ou ID da mídia
+          URL or media ID
         </Label>
         <div className="relative flex items-center">
           <Search className="pointer-events-none absolute left-3 size-4 text-lumen-outline" />
@@ -35,7 +35,7 @@ export function QueueLibraryCard({
             type="text"
             value={mediaInput}
             onChange={(e) => onMediaInputChange(e.target.value)}
-            placeholder="https://... ou 123"
+            placeholder="https://... or 123"
             className="h-11 rounded-xl border-lumen-outline-variant/30 bg-lumen-surface-container-low pl-9 text-[14px] text-lumen-on-surface placeholder:text-lumen-outline focus-visible:border-lumen-primary/60 focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </div>
@@ -49,7 +49,7 @@ export function QueueLibraryCard({
           className="h-11 gap-1.5 rounded-lg bg-lumen-primary-container font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lumen-on-primary hover:bg-lumen-primary-fixed-dim disabled:opacity-50"
         >
           <ListPlus className="size-4" />
-          + Fila
+          + Queue
         </Button>
         <Button
           type="button"
@@ -59,12 +59,11 @@ export function QueueLibraryCard({
           className="h-11 gap-1.5 rounded-lg bg-lumen-surface-container-high font-display text-[11px] font-bold uppercase tracking-[0.1em] text-lumen-on-surface hover:bg-lumen-surface-container-highest disabled:opacity-50"
         >
           <Play className="size-4" />
-          Tocar agora
+          Play now
         </Button>
       </div>
       <p className="text-[11px] leading-4 text-lumen-outline">
-        A biblioteca completa fica no Lumen Desktop. Aqui você envia uma URL ou o ID de uma mídia
-        direto para a fila.
+        The full library is available in Lumen Desktop. Here you send a media URL or ID directly to the queue.
       </p>
     </Card>
   );

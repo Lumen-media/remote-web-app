@@ -13,7 +13,7 @@ export function LyricsCard({ lyric }: LyricsCardProps) {
         <div className="flex items-center gap-2">
           <Captions className="size-4 text-lumen-primary" />
           <span className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-lumen-primary-fixed-dim">
-            Letra sincronizada
+            Synced lyrics
           </span>
         </div>
         <span
@@ -23,14 +23,14 @@ export function LyricsCard({ lyric }: LyricsCardProps) {
               : 'bg-lumen-surface-container-highest text-lumen-outline'
           }`}
         >
-          {lyric?.active ? 'Ativa' : 'Inativa'}
+          {lyric?.active ? 'Active' : 'Inactive'}
         </span>
       </div>
       {lyric?.active ? (
         <div className="flex items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-2 text-[13px] leading-[18px] text-lumen-on-surface-variant">
             <AudioLines className="size-4 shrink-0 text-lumen-primary" />
-            <span className="truncate">{lyric.url || 'Arquivo de letra carregado'}</span>
+            <span className="truncate">{lyric.url || 'Lyrics file loaded'}</span>
           </span>
           <span className="shrink-0 font-display text-[11px] font-bold tracking-[0.08em] text-lumen-primary">
             {lyric.slide_index + 1} / {lyric.total_slides}
@@ -38,7 +38,7 @@ export function LyricsCard({ lyric }: LyricsCardProps) {
         </div>
       ) : (
         <p className="text-[12px] leading-[18px] text-lumen-outline">
-          Nenhuma letra sincronizada no momento.
+          No synced lyrics at the moment.
         </p>
       )}
     </Card>

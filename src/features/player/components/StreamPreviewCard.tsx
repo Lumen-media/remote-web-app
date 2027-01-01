@@ -23,11 +23,11 @@ function previewPlaceholder({
   StreamPreviewCardProps,
   'canStream' | 'streamAvailable' | 'error' | 'isConnecting'
 >): string {
-  if (!canStream) return 'Streaming sem permissão';
-  if (!streamAvailable) return 'Conecte-se para ver a prévia';
+  if (!canStream) return 'Streaming without permission';
+  if (!streamAvailable) return 'Connect to see preview';
   if (error) return error;
-  if (isConnecting) return 'Conectando prévia...';
-  return 'Prévia desligada';
+  if (isConnecting) return 'Connecting preview...';
+  return 'Preview off';
 }
 
 export function StreamPreviewCard({
@@ -46,7 +46,7 @@ export function StreamPreviewCard({
         <div className="flex items-center gap-2">
           <MonitorUp className="size-4 text-lumen-primary" />
           <span className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-lumen-primary-fixed-dim">
-            Prévia do desktop
+            Desktop preview
           </span>
         </div>
         <Button
@@ -61,7 +61,7 @@ export function StreamPreviewCard({
           }`}
         >
           <RefreshCw className={`size-4 ${isConnecting ? 'animate-spin' : ''}`} />
-          {streamOn ? 'Parar prévia' : 'Ativar prévia'}
+          {streamOn ? 'Stop preview' : 'Start preview'}
         </Button>
       </div>
 

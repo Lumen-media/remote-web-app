@@ -33,7 +33,7 @@ export function ChatPage() {
           <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
             {chat.messages.length === 0 && (
               <Card className="rounded-xl border border-dashed border-lumen-outline-variant/40 bg-transparent px-3 py-6 text-center text-[12px] leading-[18px] text-lumen-outline shadow-none">
-                Nenhuma mensagem ainda. Envie a primeira!
+                No messages yet. Send the first!
               </Card>
             )}
             {chat.messages.map((message) => (
@@ -60,8 +60,8 @@ export function ChatPage() {
 
             {chat.typingUsers.length > 0 && (
               <p className="px-1 font-display text-[11px] italic text-lumen-on-surface-variant">
-                {chat.typingUsers.map((u) => u.sender_name || 'Alguém').join(', ')}{' '}
-                {chat.typingUsers.length === 1 ? 'está digitando...' : 'estão digitando...'}
+                {chat.typingUsers.map((u) => u.sender_name || 'Someone').join(', ')}{' '}
+                {chat.typingUsers.length === 1 ? 'is typing...' : 'are typing...'}
               </p>
             )}
             <div ref={chat.bottomRef} />

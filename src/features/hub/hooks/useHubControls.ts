@@ -23,7 +23,7 @@ export function useHubControls() {
 
   const requirePresentation = () => {
     if (!canPresentation) {
-      toast.error('Sem permissão para controlar a apresentação');
+      toast.error('No permission to control the presentation');
       return false;
     }
     return true;
@@ -34,7 +34,7 @@ export function useHubControls() {
     const nextValue = !isBlackout;
     send({ event: 'blackout', on: nextValue });
     setBlackout(nextValue);
-    toast(nextValue ? 'Blackout ativado' : 'Projeção restaurada');
+    toast(nextValue ? 'Blackout enabled' : 'Projection restored');
   };
 
   const toggleWallpaper = () => {
@@ -42,7 +42,7 @@ export function useHubControls() {
     const nextValue = !isWallpaper;
     send({ event: 'wallpaper', on: nextValue });
     setWallpaper(nextValue);
-    toast(nextValue ? 'Wallpaper ativado' : 'Wallpaper desativado');
+    toast(nextValue ? 'Wallpaper enabled' : 'Wallpaper disabled');
   };
 
   const handlePrevSlide = () => {
@@ -60,18 +60,18 @@ export function useHubControls() {
   const toggleLock = () => {
     const nextValue = !locked;
     setLocked(nextValue);
-    toast(nextValue ? 'Trava master ativada' : 'Trava master liberada');
+    toast(nextValue ? 'Master lock enabled' : 'Master lock released');
   };
 
   const notifyCustomizeUnavailable = () => {
-    toast('Personalização de módulos disponível no Lumen Desktop');
+    toast('Module customization is available in Lumen Desktop');
   };
 
   const syncModules = () => {
     if (canChat) {
       send({ event: 'chat_history', limit: 100 });
     }
-    toast('Sincronização solicitada');
+    toast('Sync requested');
   };
 
   return {

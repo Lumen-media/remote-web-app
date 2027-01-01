@@ -121,11 +121,11 @@ export function useChatRoom() {
     if (!file || !chatAvailable) return;
 
     if (file.size > MAX_FILE_SIZE) {
-      toast.error('Arquivo muito grande (máx. 25 MB)');
+      toast.error('File too large (max 25 MB)');
       return;
     }
     if (BLOCKED_EXTENSIONS.includes(getExtension(file.name))) {
-      toast.error('Tipo de arquivo bloqueado');
+      toast.error('File type blocked');
       return;
     }
 

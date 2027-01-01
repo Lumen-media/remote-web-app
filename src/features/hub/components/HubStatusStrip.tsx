@@ -52,7 +52,7 @@ export function HubStatusStrip({ isConnected, desktopName, hostPort }: HubStatus
             }`}
           />
           <span className="font-display text-[10px] font-bold uppercase tracking-wider text-lumen-primary">
-            {isConnected ? 'Show ativo' : 'Offline'}
+            {isConnected ? 'Show live' : 'Offline'}
           </span>
         </span>
       </div>

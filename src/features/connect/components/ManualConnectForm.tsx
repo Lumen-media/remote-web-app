@@ -39,7 +39,7 @@ export function ManualConnectForm({
             htmlFor="ip"
             className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-lumen-outline"
           >
-            IP do Lumen Desktop (com porta)
+            Lumen Desktop IP (with port)
           </Label>
           <Input
             ref={ipInputRef}
@@ -58,12 +58,12 @@ export function ManualConnectForm({
             htmlFor="token"
             className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-lumen-outline"
           >
-            Token de Acesso
+            Access Token
           </Label>
           <Input
             id="token"
             type="text"
-            placeholder="token-aqui"
+            placeholder="token-here"
             value={tokenInput}
             onChange={(e) => onTokenChange(e.target.value)}
             disabled={connecting}
@@ -75,7 +75,7 @@ export function ManualConnectForm({
           disabled={connecting || !ipInput.trim() || !tokenInput.trim()}
           className="h-11 w-full rounded-lg bg-lumen-primary-container font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-lumen-on-primary hover:bg-lumen-primary-container/90 active:scale-[0.98] disabled:opacity-50"
         >
-          {connecting ? 'Conectando...' : 'Conectar'}
+          {connecting ? 'Connecting...' : 'Connect'}
         </Button>
       </form>
     </Card>

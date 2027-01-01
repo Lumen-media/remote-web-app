@@ -30,14 +30,14 @@ export function ConnectMethodButtons({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-[16px] font-bold leading-[22px] text-lumen-on-surface">
-                Escanear QR Code
+                Scan QR Code
               </span>
               <span className="rounded bg-lumen-primary-container px-1.5 py-0.5 text-[10px] font-bold text-lumen-on-primary">
-                RÁPIDO
+                FAST
               </span>
             </div>
             <p className="truncate text-[13px] leading-[18px] text-lumen-on-surface-variant">
-              Aponte para o código no Lumen Desktop
+              Point at the code on Lumen Desktop
             </p>
           </div>
         </div>
@@ -54,7 +54,7 @@ export function ConnectMethodButtons({
         <div className="flex items-center gap-2.5">
           <Network className="ml-1 size-5 text-lumen-secondary" />
           <span className="text-[13px] font-semibold text-lumen-secondary">
-            Inserir PIN ou IP Manualmente
+            Enter PIN or IP Manually
           </span>
         </div>
         <ChevronRight

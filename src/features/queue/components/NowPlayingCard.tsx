@@ -20,7 +20,7 @@ export function NowPlayingCard({ onReplay, onSkip }: NowPlayingCardProps) {
         <div className="flex items-center gap-2">
           <span className="flex items-center gap-1 rounded-full bg-lumen-primary-container/20 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-lumen-primary">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lumen-primary-container" />
-            No ar
+            On air
           </span>
           <span className="font-display text-[13px] font-bold tracking-[0.08em] text-lumen-on-surface-variant">
             {formatTime(position)} / {formatTime(duration)}
@@ -31,8 +31,8 @@ export function NowPlayingCard({ onReplay, onSkip }: NowPlayingCardProps) {
             type="button"
             variant="ghost"
             size="icon"
-            title="Reiniciar item"
-            aria-label="Reiniciar item"
+            title="Restart item"
+            aria-label="Restart item"
             onClick={onReplay}
             className="h-8 w-8 rounded-lg bg-lumen-surface-container text-lumen-on-surface-variant hover:bg-lumen-surface-container-highest hover:text-lumen-primary"
           >
@@ -42,8 +42,8 @@ export function NowPlayingCard({ onReplay, onSkip }: NowPlayingCardProps) {
             type="button"
             variant="ghost"
             size="icon"
-            title="Pular item"
-            aria-label="Pular item"
+            title="Skip item"
+            aria-label="Skip item"
             onClick={onSkip}
             className="h-8 w-8 rounded-lg bg-lumen-surface-container text-lumen-on-surface-variant hover:bg-lumen-surface-container-highest hover:text-lumen-error"
           >
@@ -63,10 +63,10 @@ export function NowPlayingCard({ onReplay, onSkip }: NowPlayingCardProps) {
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="truncate text-[16px] font-semibold leading-[22px] text-lumen-on-surface">
-            {currentMedia?.title || 'Nenhuma mídia no ar'}
+            {currentMedia?.title || 'No active media'}
           </h3>
           <p className="truncate text-[13px] leading-[18px] text-lumen-on-surface-variant">
-            {currentMedia?.artist || 'Aguardando mídia do Lumen Desktop'}
+            {currentMedia?.artist || 'Awaiting media from Lumen Desktop'}
           </p>
           <span className="mt-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-lumen-primary-fixed-dim">
             {formatPlaybackState(state)}

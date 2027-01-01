@@ -89,13 +89,13 @@ export function NowPlayingCard({
         </div>
         <div className="flex min-w-0 flex-col">
           <h2 className="truncate text-[18px] font-semibold leading-[24px] text-lumen-on-surface">
-            {currentMedia?.title || 'Nenhuma mídia carregada'}
+            {currentMedia?.title || 'No media loaded'}
           </h2>
           <p className="truncate text-[13px] leading-[18px] text-lumen-on-surface-variant">
             {currentMedia?.artist ||
               (isConnected
-                ? 'Aguardando sincronização do desktop'
-                : 'Conecte-se ao Lumen Desktop')}
+                ? 'Awaiting desktop sync'
+                : 'Connect to Lumen Desktop')}
           </p>
         </div>
       </div>
@@ -111,7 +111,7 @@ export function NowPlayingCard({
           max={duration > 0 ? duration : 1}
           step={0.5}
           disabled={duration <= 0}
-          aria-label="Posição"
+          aria-label="Position"
           onValueChange={(value) => onSelectPosition(value[0] ?? 0)}
           onValueCommit={(value) => onSeek(value[0] ?? 0)}
         />
@@ -123,7 +123,7 @@ export function NowPlayingCard({
           variant="ghost"
           onClick={onPrevious}
           disabled={!canPlayer}
-          aria-label="Faixa anterior"
+          aria-label="Previous track"
           className="h-12 rounded-xl bg-lumen-surface-container-low text-lumen-secondary hover:bg-lumen-surface-container-high hover:text-lumen-on-surface disabled:opacity-40"
         >
           <SkipBack className="size-5" />
@@ -133,7 +133,7 @@ export function NowPlayingCard({
           variant="ghost"
           onClick={onPlayPause}
           disabled={!canPlayer}
-          aria-label={isPlaying ? 'Pausar' : 'Reproduzir'}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
           className="h-12 rounded-xl bg-lumen-primary-container text-lumen-on-primary hover:bg-lumen-primary-fixed-dim disabled:opacity-40"
         >
           {isPlaying ? <Pause className="size-5" /> : <Play className="size-5" />}
@@ -143,7 +143,7 @@ export function NowPlayingCard({
           variant="ghost"
           onClick={onStop}
           disabled={!canPlayer}
-          aria-label="Parar"
+          aria-label="Stop"
           className="h-12 rounded-xl bg-lumen-surface-container-low text-lumen-error hover:bg-lumen-error-container disabled:opacity-40"
         >
           <CircleStop className="size-5" />
@@ -153,7 +153,7 @@ export function NowPlayingCard({
           variant="ghost"
           onClick={onNext}
           disabled={!canPlayer}
-          aria-label="Próxima faixa"
+          aria-label="Next track"
           className="h-12 rounded-xl bg-lumen-surface-container-low text-lumen-secondary hover:bg-lumen-surface-container-high hover:text-lumen-on-surface disabled:opacity-40"
         >
           <SkipForward className="size-5" />
@@ -167,7 +167,7 @@ export function NowPlayingCard({
           size="icon"
           onClick={onMute}
           disabled={!canPlayer}
-          aria-label={isMuted ? 'Ativar som' : 'Silenciar'}
+          aria-label={isMuted ? 'Unmute' : 'Mute'}
           className="h-9 w-9 rounded-lg bg-lumen-surface-container-low text-lumen-secondary hover:bg-lumen-surface-container-high hover:text-lumen-on-surface disabled:opacity-40"
         >
           {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
@@ -192,7 +192,7 @@ export function NowPlayingCard({
           size="icon"
           onClick={onToggleLoop}
           disabled={!canPlayer}
-          aria-label={isLoop ? 'Desativar loop' : 'Ativar loop'}
+          aria-label={isLoop ? 'Disable loop' : 'Enable loop'}
           className={`h-9 w-9 rounded-lg hover:bg-lumen-surface-container-high disabled:opacity-40 ${
             isLoop
               ? 'bg-lumen-primary-container/20 text-lumen-primary'

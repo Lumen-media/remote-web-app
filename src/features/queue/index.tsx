@@ -62,7 +62,7 @@ export function QueuePage() {
                 />
               </span>
               <span className="font-display text-[13px] font-bold tracking-[0.08em] text-lumen-on-surface-variant">
-                {isConnected ? 'Sincronizado via WebSocket' : 'Desconectado'}
+                {isConnected ? 'Synchronized via WebSocket' : 'Disconnected'}
               </span>
             </div>
             <Button
@@ -77,7 +77,7 @@ export function QueuePage() {
             >
               <RotateCcw className="size-4 text-lumen-primary-fixed-dim" />
               <span className="font-display text-[11px] font-semibold uppercase tracking-[0.1em]">
-                Auto-avanço: {isAutoAdvance ? 'Ligado' : 'Desligado'}
+                Auto-advance: {isAutoAdvance ? 'On' : 'Off'}
               </span>
             </Button>
           </div>
@@ -86,10 +86,10 @@ export function QueuePage() {
 
           <div className="flex items-center justify-between px-1 pt-1">
             <span className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-lumen-outline">
-              A Seguir na Programação
+              Next in Program
             </span>
             <span className="font-display text-[10px] font-bold uppercase tracking-[0.06em] text-lumen-on-surface-variant">
-              {items.length} {items.length === 1 ? 'Item Restante' : 'Itens Restantes'}
+              {items.length} {items.length === 1 ? 'Item remaining' : 'Items remaining'}
             </span>
           </div>
 
@@ -108,7 +108,7 @@ export function QueuePage() {
               className="h-11 gap-2 rounded-xl bg-lumen-surface-container-high text-lumen-primary shadow-sm hover:bg-lumen-surface-container-highest"
             >
               <ListPlus className="size-[18px]" />
-              <span className="text-[14px] font-semibold">Adicionar Item</span>
+              <span className="text-[14px] font-semibold">Add Item</span>
             </Button>
             <Button
               type="button"
@@ -117,7 +117,7 @@ export function QueuePage() {
               className="h-11 gap-2 rounded-xl bg-lumen-surface-container-low text-lumen-on-surface-variant hover:bg-lumen-surface-container hover:text-lumen-error"
             >
               <ListX className="size-[18px]" />
-              <span className="text-[14px] font-semibold">Limpar Fila</span>
+              <span className="text-[14px] font-semibold">Clear Queue</span>
             </Button>
           </div>
         </>

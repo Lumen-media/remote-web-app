@@ -33,12 +33,12 @@ export function HubLiveCard({
             }`}
           />
           <span className="font-display text-[10px] font-bold uppercase tracking-wider text-lumen-primary">
-            {isBlackout ? 'Blackout ativo' : 'Ao vivo • Plateia'}
+            {isBlackout ? 'Blackout active' : 'Live • Audience'}
           </span>
         </div>
         <div className="flex items-center gap-1">
           <span className="font-display text-[13px] font-bold tracking-[0.08em] text-lumen-primary">
-            {totalSlides > 0 ? `SLIDE ${String(currentSlide + 1).padStart(2, '0')}` : 'SEM DECK'}
+            {totalSlides > 0 ? `SLIDE ${String(currentSlide + 1).padStart(2, '0')}` : 'NO DECK'}
           </span>
           {totalSlides > 0 && (
             <span className="font-display text-[13px] font-bold tracking-[0.08em] text-lumen-outline">
@@ -59,25 +59,25 @@ export function HubLiveCard({
           )}
           <span className="font-display text-[12px] font-bold uppercase tracking-wider text-lumen-on-surface">
             {isBlackout
-              ? 'Tela em blackout'
+              ? 'Screen in blackout'
               : totalSlides > 0
-                ? `Slide ${currentSlide + 1} de ${totalSlides}`
-                : 'Sem apresentação ativa'}
+                ? `Slide ${currentSlide + 1} of ${totalSlides}`
+                : 'No active presentation'}
           </span>
           <span className="text-[12px] leading-4 text-lumen-on-surface-variant">
             {currentMediaTitle ||
-              (isWallpaper ? 'Wallpaper ativo' : 'Aguardando sincronização do desktop')}
+              (isWallpaper ? 'Wallpaper active' : 'Waiting for desktop sync')}
           </span>
         </div>
         <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col p-3">
           <span className="font-display text-[10px] font-bold uppercase tracking-wider text-lumen-primary-fixed-dim">
-            Apresentação corrente
+            Current presentation
           </span>
           <h2 className="truncate text-[20px] font-semibold leading-[26px] text-lumen-on-surface">
             {totalSlides > 0
               ? currentDeck ||
                 `Slide ${String(currentSlide + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`
-              : 'Nenhum deck carregado'}
+              : 'No deck loaded'}
           </h2>
         </div>
       </div>
@@ -90,7 +90,7 @@ export function HubLiveCard({
           className="h-12 gap-1.5 rounded-lg bg-lumen-primary-container text-lumen-on-primary-container hover:bg-lumen-primary-fixed-dim"
         >
           <MonitorPlay className="size-5" />
-          <span className="truncate text-[14px] font-semibold">Controle Dedicado</span>
+          <span className="truncate text-[14px] font-semibold">Dedicated Control</span>
         </Button>
         <Button
           type="button"
@@ -103,7 +103,7 @@ export function HubLiveCard({
           }`}
         >
           <VideoOff className="size-5" />
-          <span className="truncate">{isBlackout ? 'Restaurar' : 'Blackout'}</span>
+          <span className="truncate">{isBlackout ? 'Restore' : 'Blackout'}</span>
         </Button>
       </div>
     </Card>

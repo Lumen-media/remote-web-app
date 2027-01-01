@@ -16,21 +16,21 @@ export function ConnectHeaderActions({
 }: ConnectHeaderActionsProps) {
   return (
     <>
-      <HeaderIconButton label="Inserir IP e token manualmente" onClick={onOpenManual}>
+      <HeaderIconButton label="Enter IP and token manually" onClick={onOpenManual}>
         <Search className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Diagnóstico de rede"
+        label="Network diagnostics"
         tone="highlight"
         onClick={onNetworkDiagnostics}
       >
         <Network className="size-[18px]" />
       </HeaderIconButton>
-      <HeaderIconButton label="Forçar reconexão do WebSocket" onClick={onReconnect}>
+      <HeaderIconButton label="Force WebSocket reconnect" onClick={onReconnect}>
         <RefreshCw className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton
-        label="Configurações do dispositivo"
+        label="Device settings"
         tone="primary"
         onClick={onOpenSettings}
       >
