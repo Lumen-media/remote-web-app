@@ -1,1 +1,0 @@
-import{t}from"./hub-C4ws6y_o.js";var e=t;export{e as component};
