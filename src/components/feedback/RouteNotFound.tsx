@@ -3,7 +3,7 @@ import { ROUTES } from '@/lib/routes';
 
 export function RouteNotFound() {
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-lumen-surface px-6 text-lumen-on-surface">
+    <div className="flex min-h-dvh items-center justify-center bg-lumen-surface px-6 pt-[calc(var(--app-header-h)+env(safe-area-inset-top,0px)+var(--app-page-gap))] pb-[calc(var(--app-nav-h)+env(safe-area-inset-bottom,0px)+var(--app-page-gap))] text-lumen-on-surface">
       <div className="text-center">
         <h1 className="font-display text-3xl font-bold text-lumen-primary">
           Página não encontrada

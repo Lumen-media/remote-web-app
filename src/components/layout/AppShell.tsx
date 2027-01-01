@@ -1,39 +1,50 @@
 import type { ReactNode } from 'react';
-import type { NavTab } from './BottomNav';
-
-import { AppHeader } from './AppHeader';
-import { BottomNav } from './BottomNav';
+import type { ClientEvent } from '@/api/lumen-socket';
 import { MiniPlayer } from './MiniPlayer';
-import { useConnectionStore } from '@/stores/useConnectionStore';
+import { useRouterState } from '@tanstack/react-router';
+import { isCompactHeaderPath } from '@/lib/routes';
+import { cn } from '@/lib/utils';
+
+export interface AppShellProps {
+  children: ReactNode;
+  showMiniPlayer?: boolean;
+  onSend?: (event: ClientEvent) => void;
+  /** 'page' = the shell scrolls the content (default). 'none' = content manages its own scroll (chat, presentation). */
+  scroll?: 'page' | 'none';
+}
 
 export function AppShell({
   children,
-  activeBottomNav = 'connection',
   showMiniPlayer = true,
   onSend,
-  connected,
-  actions,
-  compact,
-}: {
-  children: ReactNode;
-  activeBottomNav?: NavTab;
-  showMiniPlayer?: boolean;
-  onSend?: (event: any) => void;
-  connected?: boolean;
-  actions?: ReactNode;
-  compact?: boolean;
-}) {
-  const storeConnected = useConnectionStore((s) => s.isConnected);
-  const isConnected = connected ?? storeConnected;
+  scroll = 'page',
+}: AppShellProps) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const compact = isCompactHeaderPath(pathname);
+
   return (
-    <div className="min-h-screen bg-lumen-surface font-sans text-lumen-on-surface">
-      <AppHeader connected={isConnected} actions={actions} compact={compact} />
+    <div className="flex h-dvh flex-col overflow-hidden bg-lumen-surface font-sans text-lumen-on-surface">
       <main
-        className="relative flex w-full flex-col px-3.5 pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]"
+        className={cn(
+          'w-full flex-1 min-h-0 px-[var(--app-page-x)]',
+          compact
+            ? 'pt-[calc(var(--app-header-h-compact)+env(safe-area-inset-top,0px)+var(--app-page-gap))]'
+            : 'pt-[calc(var(--app-header-h)+env(safe-area-inset-top,0px)+var(--app-page-gap))]',
+          showMiniPlayer
+            ? 'pb-[calc(var(--app-nav-h)+env(safe-area-inset-bottom,0px)+var(--app-miniplayer-h)+var(--app-page-gap))]'
+            : 'pb-[calc(var(--app-nav-h)+env(safe-area-inset-bottom,0px)+var(--app-page-gap))]',
+          scroll === 'page' ? 'overflow-y-auto' : 'flex flex-col overflow-hidden',
+        )}
       >
-        {children}
+        <div
+          className={cn(
+            'flex w-full flex-col gap-[var(--app-page-gap)]',
+            scroll === 'none' && 'min-h-0 flex-1',
+          )}
+        >
+          {children}
+        </div>
       </main>
-      <BottomNav active={activeBottomNav} />
       {showMiniPlayer && <MiniPlayer onSend={onSend ?? (() => {})} />}
     </div>
   );

@@ -2,16 +2,11 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const cardVariants = {
-  default: 'bg-card text-card-foreground',
-};
-
 function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'rounded-xl border bg-card text-card-foreground shadow',
-        cardVariants.default,
+        'rounded-xl border border-border bg-card text-card-foreground shadow-sm',
         className,
       )}
       {...props}
@@ -22,7 +17,7 @@ function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
 function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col space-x-5 p-6 not:[&>*]:first:margin-top-0', className)}
+      className={cn('flex flex-col gap-2 p-6', className)}
       {...props}
     />
   );
@@ -32,7 +27,7 @@ function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElem
   return (
     <h3
       className={cn(
-        'font-semibold tracking-none leading-sm text-3xl not-italic',
+        'font-display text-2xl font-semibold leading-tight not-italic',
         className,
       )}
       {...props}
@@ -56,7 +51,7 @@ function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex items-center p-6 pt-0 space-x-2 justify-end', className)}
+      className={cn('flex items-center justify-end gap-2 p-6 pt-0', className)}
       {...props}
     />
   );

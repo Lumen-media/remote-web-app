@@ -6,13 +6,13 @@ export type HeaderIconButtonTone = 'surface' | 'highlight' | 'muted' | 'primary'
 
 const TONE_CLASSES: Record<HeaderIconButtonTone, string> = {
   surface:
-    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+    'h-11 w-11 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
   highlight:
-    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-primary-fixed-dim hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+    'h-11 w-11 rounded-lg bg-lumen-surface-container-high text-lumen-primary-fixed-dim hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
   muted:
-    'h-9 w-9 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
+    'h-11 w-11 rounded-lg bg-lumen-surface-container-high text-lumen-on-surface-variant hover:bg-lumen-surface-container-highest hover:text-lumen-primary',
   primary:
-    'ml-0.5 h-9 w-9 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90',
+    'ml-0.5 h-11 w-11 shrink-0 rounded-full bg-lumen-primary text-lumen-on-primary hover:bg-lumen-primary/90',
 };
 
 interface HeaderIconButtonProps {

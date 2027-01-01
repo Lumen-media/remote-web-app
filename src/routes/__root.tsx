@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { RouteError } from '@/components/feedback/RouteError';
 import { RouteNotFound } from '@/components/feedback/RouteNotFound';
+import { AppHeader } from '@/components/layout/AppHeader';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { useAutoConnectBootstrap } from '@/hooks/useAutoConnectBootstrap';
 import { useLumenSocketBridge } from '@/hooks/useLumenSocket';
 import { applyTheme, useThemeStore } from '@/stores/useThemeStore';
@@ -22,7 +24,9 @@ function RootComponent() {
 
   return (
     <>
+      <AppHeader />
       <Outlet />
+      <BottomNav />
       <Toaster
         position="top-right"
         richColors

@@ -2,58 +2,84 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  color-scheme: dark;
+
+  /* App layout metrics — single source of truth (used by AppShell/AppHeader/BottomNav/MiniPlayer) */
+  --app-header-h: 4rem;          /* 64px */
+  --app-header-h-compact: 3.5rem;/* 56px */
+  --app-nav-h: 4.5rem;           /* 72px (BottomNav inner bar) */
+  --app-miniplayer-h: 4.5rem;    /* 72px (40px controls + padding/progress/border) */
+  --app-page-x: 1rem;            /* 16px horizontal page gutter */
+  --app-page-gap: 0.75rem;       /* 12px vertical rhythm between page sections */
+  --app-shadow-header: 0 1px 8px oklch(0 0 0 / 0.4);
+  --app-shadow-floating: 0 4px 20px oklch(0 0 0 / 0.5);
+
+  /* Semantic tokens mapped to the Lumen palette (dark-first app) */
+  --background: var(--color-lumen-surface);
+  --foreground: var(--color-lumen-on-surface);
+  --card: var(--color-lumen-surface-container-low);
+  --card-foreground: var(--color-lumen-on-surface);
+  --popover: var(--color-lumen-surface-container-low);
+  --popover-foreground: var(--color-lumen-on-surface);
+  --primary: var(--color-lumen-primary);
+  --primary-foreground: var(--color-lumen-on-primary);
+  --secondary: var(--color-lumen-surface-container-high);
+  --secondary-foreground: var(--color-lumen-on-surface);
+  --muted: var(--color-lumen-surface-container-high);
+  --muted-foreground: var(--color-lumen-on-surface-variant);
+  --accent: var(--color-lumen-surface-container-high);
+  --accent-foreground: var(--color-lumen-on-surface);
+  --destructive: var(--color-lumen-error-container);
+  --destructive-foreground: var(--color-lumen-error);
+  --border: var(--color-lumen-outline-variant);
+  --input: var(--color-lumen-outline-variant);
+  --ring: var(--color-lumen-primary);
+  --chart-1: var(--color-lumen-primary);
+  --chart-2: var(--color-lumen-primary-container);
+  --chart-3: var(--color-lumen-secondary);
+  --chart-4: var(--color-lumen-tertiary);
+  --chart-5: var(--color-lumen-error);
+}
+
 @theme inline {
   --radius: 0.625rem;
-  --radius-xs: calc(var(--radius) - 4px);
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.375rem;
 
-  --background: oklch(0.92 0.015 95);
-  --foreground: oklch(0.15 0.015 150);
-  --card: oklch(1 0 100);
-  --card-foreground: oklch(0.15 0.015 150);
-  --popover: oklch(1 0 100);
-  --popover-foreground: oklch(0.15 0.015 150);
-  --primary: oklch(0.62 0.15 275);
-  --primary-foreground: oklch(1 0 100);
-  --secondary: oklch(0.92 0.015 95);
-  --secondary-foreground: oklch(0.15 0.015 150);
-  --muted: oklch(0.95 0.008 90);
-  --muted-foreground: oklch(0.45 0.01 120);
-  --accent: oklch(0.85 0.12 275);
-  --accent-foreground: oklch(1 0 100);
-  --destructive: oklch(0.53 0.25 40);
-  --destructive-foreground: oklch(1 0 100);
-  --border: oklch(0.85 0.01 100);
-  --input: oklch(0.97 0.01 100);
-  --ring: oklch(0.62 0.15 275);
-  --chart-1: oklch(0.62 0.15 275);
-  --chart-2: oklch(0.53 0.25 40);
-  --chart-3: oklch(0.58 0.1 115);
-  --chart-4: oklch(0.45 0.11 260);
-  --chart-5: oklch(0.44 0.16 35);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: ui-monospace, 'Courier New', monospace;
-
-  /* Dark mode overrides */
-  --background: oklch(0.12 0.01 150);
-  --foreground: oklch(0.92 0.01 95);
-  --card: oklch(0.15 0.01 150);
-  --card-foreground: oklch(0.92 0.01 95);
-  --popover: oklch(0.15 0.01 150);
-  --popover-foreground: oklch(0.92 0.01 95);
-  --secondary: oklch(0.15 0.01 150);
-  --secondary-foreground: oklch(0.92 0.01 95);
-  --muted: oklch(0.2 0.005 150);
-  --muted-foreground: oklch(0.55 0.01 120);
-  --border: oklch(0.25 0.01 150);
-  --input: oklch(0.25 0.01 150);
-  --ring: oklch(0.62 0.15 275);
 }
 
 /* Lumen Remote (Stitch design) palette */
@@ -86,3 +112,33 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-bottom: calc(var(--app-nav-h) + env(safe-area-inset-bottom, 0px) + var(--app-page-gap));
+  }
+  body {
+    background-color: var(--color-lumen-surface);
+    color: var(--color-lumen-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+/* Expands the hit area to 44x44 on touch devices without changing layout size */
+@utility tap-44 {
+  @media (pointer: coarse) {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 2.75rem);
+      height: max(100%, 2.75rem);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
