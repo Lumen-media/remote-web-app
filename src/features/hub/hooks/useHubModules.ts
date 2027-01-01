@@ -16,7 +16,7 @@ export interface HubModuleItem {
   subtitle: string;
   icon: ComponentType<{ className?: string }>;
   color: string;
-  path: '/player' | '/presentation' | '/queue' | '/chat' | '/' | '/settings';
+  path: '/player' | '/presentation' | '/queue' | '/chat' | '/connect' | '/settings';
 }
 
 export function useHubModules(): HubModuleItem[] {
@@ -58,7 +58,7 @@ export function useHubModules(): HubModuleItem[] {
       subtitle: 'Estações, QR Code e token',
       icon: Cable,
       color: 'text-lumen-primary-fixed',
-      path: '/',
+      path: '/connect',
     },
     {
       title: 'Ajustes do Dispositivo',

@@ -8,14 +8,14 @@ export type NavTab = 'hub' | 'presentation' | 'queue' | 'connection' | 'player';
 const NAV_ITEMS: {
   tab: NavTab;
   label: string;
-  path: '/' | '/hub' | '/presentation' | '/queue' | '/player';
+  path: '/' | '/connect' | '/hub' | '/presentation' | '/queue' | '/player';
   icon: typeof LayoutDashboard;
 }[] = [
-  { tab: 'hub', label: 'Hub', path: '/hub', icon: LayoutDashboard },
+  { tab: 'hub', label: 'Hub', path: '/', icon: LayoutDashboard },
   { tab: 'presentation', label: 'Apresentador', path: '/presentation', icon: MonitorPlay },
   { tab: 'player', label: 'Player', path: '/player', icon: MonitorStop },
   { tab: 'queue', label: 'Fila & Mídia', path: '/queue', icon: ListMusic },
-  { tab: 'connection', label: 'Conexão', path: '/', icon: Cable },
+  { tab: 'connection', label: 'Conexão', path: '/connect', icon: Cable },
 ];
 
 export function BottomNav({ active }: { active: NavTab }) {

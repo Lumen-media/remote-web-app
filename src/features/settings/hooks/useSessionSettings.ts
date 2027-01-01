@@ -14,7 +14,7 @@ export function useSessionSettings() {
   const handleDisconnect = () => {
     disconnect();
     toast('Desconectado do Lumen Desktop');
-    navigate({ to: '/' });
+    navigate({ to: '/connect' });
   };
 
   const handleForgetCurrent = () => {
@@ -29,7 +29,7 @@ export function useSessionSettings() {
     localStorage.removeItem('lumen-device-id');
     toast('Dispositivo esquecido no desktop');
     disconnect();
-    navigate({ to: '/' });
+    navigate({ to: '/connect' });
   };
 
   const handleRemovePaired = (key: string) => {

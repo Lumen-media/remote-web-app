@@ -1,4 +1,4 @@
-import { ArrowLeft, User } from 'lucide-react';
+import { ArrowLeft, Cable } from 'lucide-react';
 import { HeaderIconButton } from '@/components/layout/HeaderIconButton';
 
 interface SettingsHeaderActionsProps {
@@ -13,7 +13,7 @@ export function SettingsHeaderActions({ onBack, onOpenConnection }: SettingsHead
         <ArrowLeft className="size-[18px]" />
       </HeaderIconButton>
       <HeaderIconButton label="Tela de conexão" tone="primary" onClick={onOpenConnection}>
-        <User className="size-[18px]" />
+        <Cable className="size-[18px]" />
       </HeaderIconButton>
     </>
   );

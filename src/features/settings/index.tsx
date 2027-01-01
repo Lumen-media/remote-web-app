@@ -20,7 +20,7 @@ export function SettingsPage() {
         actions={
           <SettingsHeaderActions
             onBack={() => window.history.back()}
-            onOpenConnection={() => navigate({ to: '/' })}
+            onOpenConnection={() => navigate({ to: '/connect' })}
           />
         }
       />
