@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as SplatRouteImport } from './routes/$';
 import { Route as ChatRouteImport } from './routes/chat';
+import { Route as ConnectRouteImport } from './routes/connect';
 import { Route as HubRouteImport } from './routes/hub';
 import { Route as PlayerRouteImport } from './routes/player';
 import { Route as PresentationRouteImport } from './routes/presentation';
@@ -31,6 +32,11 @@ const SplatRoute = SplatRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any);
 const HubRoute = HubRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/$': typeof SplatRoute;
   '/chat': typeof ChatRoute;
+  '/connect': typeof ConnectRoute;
   '/hub': typeof HubRoute;
   '/player': typeof PlayerRoute;
   '/presentation': typeof PresentationRoute;
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/$': typeof SplatRoute;
   '/chat': typeof ChatRoute;
+  '/connect': typeof ConnectRoute;
   '/hub': typeof HubRoute;
   '/player': typeof PlayerRoute;
   '/presentation': typeof PresentationRoute;
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute;
   '/$': typeof SplatRoute;
   '/chat': typeof ChatRoute;
+  '/connect': typeof ConnectRoute;
   '/hub': typeof HubRoute;
   '/player': typeof PlayerRoute;
   '/presentation': typeof PresentationRoute;
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/chat'
+    | '/connect'
     | '/hub'
     | '/player'
     | '/presentation'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/chat'
+    | '/connect'
     | '/hub'
     | '/player'
     | '/presentation'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/chat'
+    | '/connect'
     | '/hub'
     | '/player'
     | '/presentation'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   SplatRoute: typeof SplatRoute;
   ChatRoute: typeof ChatRoute;
+  ConnectRoute: typeof ConnectRoute;
   HubRoute: typeof HubRoute;
   PlayerRoute: typeof PlayerRoute;
   PresentationRoute: typeof PresentationRoute;
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/chat';
       fullPath: '/chat';
       preLoaderRoute: typeof ChatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/connect': {
+      id: '/connect';
+      path: '/connect';
+      fullPath: '/connect';
+      preLoaderRoute: typeof ConnectRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/hub': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   ChatRoute: ChatRoute,
+  ConnectRoute: ConnectRoute,
   HubRoute: HubRoute,
   PlayerRoute: PlayerRoute,
   PresentationRoute: PresentationRoute,
