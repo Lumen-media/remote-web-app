@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { socket } from '@/api/lumen-socket';
-import { AppHeader } from '@/components/layout/AppHeader';
-import { BottomNav } from '@/components/layout/BottomNav';
+import { AppShell } from '@/components/layout/AppShell';
+import { HeaderActionsSlot } from '@/components/layout/HeaderActionsSlot';
 import { ROUTES } from '@/lib/routes';
 import { useConnectionStore } from '@/stores/useConnectionStore';
 import { useDeviceStore } from '@/stores/useDeviceStore';
@@ -60,88 +60,79 @@ export function ConnectPage() {
   };
 
   return (
-    <div className="min-h-screen bg-lumen-surface font-sans text-lumen-on-surface">
-      <AppHeader
-        connected={flow.connected}
-        actions={
-          <ConnectHeaderActions
-            onOpenManual={openManualForm}
-            onNetworkDiagnostics={flow.handleNetworkDiagnostics}
-            onReconnect={flow.handleReconnect}
-            onOpenSettings={() => navigate({ to: ROUTES.settings })}
-          />
-        }
+    <AppShell showMiniPlayer={false}>
+      <HeaderActionsSlot>
+        <ConnectHeaderActions
+          onOpenManual={openManualForm}
+          onNetworkDiagnostics={flow.handleNetworkDiagnostics}
+          onReconnect={flow.handleReconnect}
+          onOpenSettings={() => navigate({ to: ROUTES.settings })}
+        />
+      </HeaderActionsSlot>
+
+      <DeviceIdentityCard
+        deviceName={identity.deviceName}
+        onDeviceNameChange={identity.setDeviceName}
+        onSaveName={identity.saveDeviceName}
       />
 
-      <main className="relative flex w-full flex-col px-3.5 pt-[calc(4rem+env(safe-area-inset-top,0px))]">
-        <div className="flex w-full flex-col space-y-3.5 pb-24">
-          <DeviceIdentityCard
-            deviceName={identity.deviceName}
-            onDeviceNameChange={identity.setDeviceName}
-            onSaveName={identity.saveDeviceName}
-          />
+      {/* Primary Actions: QR Scanner & Manual Pairing */}
+      <div className="grid grid-cols-1 gap-2.5">
+        <ConnectMethodButtons
+          connecting={flow.connecting}
+          showManual={showManual}
+          onOpenScanner={openScanner}
+          onToggleManual={() => setShowManual((v) => !v)}
+        />
 
-          {/* Primary Actions: QR Scanner & Manual Pairing */}
-          <div className="grid grid-cols-1 gap-2.5">
-            <ConnectMethodButtons
-              connecting={flow.connecting}
-              showManual={showManual}
-              onOpenScanner={openScanner}
-              onToggleManual={() => setShowManual((v) => !v)}
-            />
-
-            {showManual && (
-              <ManualConnectForm
-                ipInput={ipInput}
-                tokenInput={tokenInput}
-                onIpChange={setIpInput}
-                onTokenChange={setTokenInput}
-                ipInputRef={ipInputRef}
-                onPaste={handlePaste}
-                connecting={flow.connecting}
-                onSubmit={flow.handleConnect}
-              />
-            )}
-          </div>
-
-          {/* Active Connection Status & Telemetry Card */}
-          <ConnectionStatusCard
-            connected={flow.connected}
-            autoConnectStatus={autoConnectStatus}
-            hostPort={flow.hostPort}
-            latencyMs={latencyMs}
-            networkLabel={flow.networkLabel}
+        {showManual && (
+          <ManualConnectForm
+            ipInput={ipInput}
+            tokenInput={tokenInput}
+            onIpChange={setIpInput}
+            onTokenChange={setTokenInput}
+            ipInputRef={ipInputRef}
+            onPaste={handlePaste}
             connecting={flow.connecting}
-            pairedDevicesCount={pairedDevices.length}
-            onCopyHost={flow.handleCopyHost}
-            onReconnect={flow.handleReconnect}
-            onDisconnect={flow.handleDisconnect}
+            onSubmit={flow.handleConnect}
           />
+        )}
+      </div>
 
-          <ConnectAlerts
-            autoConnectStatus={autoConnectStatus}
-            autoConnectDevice={autoConnectDevice}
-            socketError={flow.socketError}
-            permissionError={flow.permissionError}
-            localNetworkPermission={localNetworkPermission}
-          />
+      {/* Active Connection Status & Telemetry Card */}
+      <ConnectionStatusCard
+        connected={flow.connected}
+        autoConnectStatus={autoConnectStatus}
+        hostPort={flow.hostPort}
+        latencyMs={latencyMs}
+        networkLabel={flow.networkLabel}
+        connecting={flow.connecting}
+        pairedDevicesCount={pairedDevices.length}
+        onCopyHost={flow.handleCopyHost}
+        onReconnect={flow.handleReconnect}
+        onDisconnect={flow.handleDisconnect}
+      />
 
-          {/* Known & Paired Devices List */}
-          <PairedDevicesSection
-            pairedDevices={pairedDevices}
-            connected={flow.connected}
-            socketHost={socket.host}
-            socketPort={socket.port}
-            connecting={flow.connecting}
-            onConnectDevice={flow.connectPairedDevice}
-            onRemoveDevice={removePairedDevice}
-          />
+      <ConnectAlerts
+        autoConnectStatus={autoConnectStatus}
+        autoConnectDevice={autoConnectDevice}
+        socketError={flow.socketError}
+        permissionError={flow.permissionError}
+        localNetworkPermission={localNetworkPermission}
+      />
 
-          <SessionFooter sessionId={flow.auth?.session_id} />
-        </div>
-      </main>
+      {/* Known & Paired Devices List */}
+      <PairedDevicesSection
+        pairedDevices={pairedDevices}
+        connected={flow.connected}
+        socketHost={socket.host}
+        socketPort={socket.port}
+        connecting={flow.connecting}
+        onConnectDevice={flow.connectPairedDevice}
+        onRemoveDevice={removePairedDevice}
+      />
 
-      <BottomNav active="connection" />
+      <SessionFooter sessionId={flow.auth?.session_id} />
 
       {showScanner && (
         <QrScannerModal
@@ -150,6 +141,6 @@ export function ConnectPage() {
           onClose={closeScanner}
         />
       )}
-    </div>
+    </AppShell>
   );
 }

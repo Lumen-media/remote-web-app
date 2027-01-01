@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
-import { AppHeader } from '@/components/layout/AppHeader';
-import { BottomNav } from '@/components/layout/BottomNav';
+import { AppShell } from '@/components/layout/AppShell';
+import { HeaderActionsSlot } from '@/components/layout/HeaderActionsSlot';
 import { Card } from '@/components/ui/card';
 import { ROUTES } from '@/lib/routes';
 import { ChatComposer } from './components/ChatComposer';
@@ -15,22 +15,22 @@ export function ChatPage() {
   const chat = useChatRoom();
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-lumen-surface font-sans text-lumen-on-surface">
-      <AppHeader
-        connected={chat.isConnected}
-        actions={
-          <ChatHeaderActions
-            onBack={() => navigate({ to: ROUTES.hub })}
-            onOpenSettings={() => navigate({ to: ROUTES.settings })}
-          />
-        }
-      />
+    <AppShell
+      scroll="none"
+      showMiniPlayer={false}
+    >
+      <HeaderActionsSlot>
+        <ChatHeaderActions
+          onBack={() => navigate({ to: ROUTES.hub })}
+          onOpenSettings={() => navigate({ to: ROUTES.settings })}
+        />
+      </HeaderActionsSlot>
 
       {!chat.chatAvailable ? (
         <ChatUnavailable isConnected={chat.isConnected} />
       ) : (
-        <main className="flex flex-1 flex-col overflow-hidden pt-[calc(4rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]">
-          <div className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
+        <>
+          <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
             {chat.messages.length === 0 && (
               <Card className="rounded-xl border border-dashed border-lumen-outline-variant/40 bg-transparent px-3 py-6 text-center text-[12px] leading-[18px] text-lumen-outline shadow-none">
                 Nenhuma mensagem ainda. Envie a primeira!
@@ -68,7 +68,7 @@ export function ChatPage() {
           </div>
 
           {chat.error && (
-            <div className="mx-3.5 mb-1.5 rounded-lg border border-lumen-error/30 bg-lumen-error-container/30 px-3 py-2 text-[12px] leading-[18px] text-lumen-error">
+            <div className="mb-1.5 shrink-0 rounded-lg border border-lumen-error/30 bg-lumen-error-container/30 px-3 py-2 text-[12px] leading-[18px] text-lumen-error">
               {chat.error}
             </div>
           )}
@@ -80,20 +80,20 @@ export function ChatPage() {
             />
           )}
 
-          <ChatComposer
-            text={chat.text}
-            hasReply={Boolean(chat.replyTo)}
-            isSendingFile={chat.isSendingFile}
-            fileInputRef={chat.fileInputRef}
-            onTextChange={chat.handleTextChange}
-            onSend={chat.handleSend}
-            onFileSelected={chat.handleFileSelected}
-            onAttachClick={() => chat.fileInputRef.current?.click()}
-          />
-        </main>
+          <div className="shrink-0">
+            <ChatComposer
+              text={chat.text}
+              hasReply={Boolean(chat.replyTo)}
+              isSendingFile={chat.isSendingFile}
+              fileInputRef={chat.fileInputRef}
+              onTextChange={chat.handleTextChange}
+              onSend={chat.handleSend}
+              onFileSelected={chat.handleFileSelected}
+              onAttachClick={() => chat.fileInputRef.current?.click()}
+            />
+          </div>
+        </>
       )}
-
-      <BottomNav active="hub" />
-    </div>
+    </AppShell>
   );
 }
